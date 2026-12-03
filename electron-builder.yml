@@ -1,0 +1,12 @@
+appId: com.dnalytics.mastertracker
+productName: Master Tracker
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Office
+  icon: build/icon.png
