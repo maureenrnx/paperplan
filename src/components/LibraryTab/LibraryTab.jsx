@@ -20,28 +20,40 @@ export default function LibraryTab() {
   const selected = sources.find((s) => s.id === selectedId) || null
 
   const importNewSource = async () => {
-    const filePath = await window.api.dialog.openPdf()
-    if (!filePath) return
-    const titre = filePath.split('/').pop().replace(/\.pdf$/i, '')
-    const id = await window.api.sources.create({ titre, statut: 'a_lire' })
-    await window.api.sources.importPdf(id, filePath)
-    await refresh()
-    setSelectedId(id)
+    try {
+      const filePath = await window.api.dialog.openPdf()
+      if (!filePath) return
+      const titre = filePath.split('/').pop().replace(/\.pdf$/i, '')
+      const id = await window.api.sources.create({ titre, statut: 'a_lire' })
+      await window.api.sources.importPdf(id, filePath)
+      await refresh()
+      setSelectedId(id)
+    } catch (err) {
+      window.alert(`Échec de l'import du PDF : ${err.message || err}`)
+    }
   }
 
   const handleSave = async (draft) => {
-    await window.api.sources.update(draft.id, draft)
-    await refresh()
+    try {
+      await window.api.sources.update(draft.id, draft)
+      await refresh()
+    } catch (err) {
+      window.alert(`Échec de l'enregistrement de la fiche : ${err.message || err}`)
+    }
   }
 
   const exportBib = async () => {
-    const content = await window.api.sources.exportBibtex()
     try {
-      await navigator.clipboard.writeText(content)
-    } catch {
-      // clipboard may be unavailable; saving to file still works below
+      const content = await window.api.sources.exportBibtex()
+      try {
+        await navigator.clipboard.writeText(content)
+      } catch {
+        // clipboard may be unavailable; saving to file still works below
+      }
+      await window.api.dialog.saveBibtex(content)
+    } catch (err) {
+      window.alert(`Échec de l'export BibTeX : ${err.message || err}`)
     }
-    await window.api.dialog.saveBibtex(content)
   }
 
   return (

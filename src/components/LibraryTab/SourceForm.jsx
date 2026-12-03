@@ -7,6 +7,13 @@ const FIELDS = [
   ['limites', 'Limites / Critiques'],
 ]
 
+const STATUTS = [
+  ['a_lire', 'À lire'],
+  ['en_cours', 'En cours'],
+  ['fiche', 'Fiché'],
+  ['cite', 'Cité'],
+]
+
 export default function SourceForm({ source, onSave }) {
   const [draft, setDraft] = useState(source)
 
@@ -15,6 +22,15 @@ export default function SourceForm({ source, onSave }) {
   }, [source])
 
   const update = (field, value) => setDraft((d) => ({ ...d, [field]: value }))
+
+  const updateTags = (value) =>
+    update(
+      'tags',
+      value
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+    )
 
   const addCitation = () =>
     update('citations_extraits', [...(draft.citations_extraits || []), { texte: '', page: '' }])
@@ -29,6 +45,60 @@ export default function SourceForm({ source, onSave }) {
 
   return (
     <div className="flex-1 flex flex-col gap-3 overflow-auto">
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="font-medium text-slate-700">Titre</span>
+        <input
+          className="rounded border border-slate-200 p-2"
+          value={draft.titre || ''}
+          onChange={(e) => update('titre', e.target.value)}
+        />
+      </label>
+
+      <div className="grid grid-cols-2 gap-2">
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium text-slate-700">Auteurs</span>
+          <input
+            className="rounded border border-slate-200 p-2"
+            value={draft.auteurs || ''}
+            onChange={(e) => update('auteurs', e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium text-slate-700">Année</span>
+          <input
+            type="number"
+            className="rounded border border-slate-200 p-2"
+            value={draft.annee || ''}
+            onChange={(e) => update('annee', Number(e.target.value) || null)}
+          />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium text-slate-700">Statut</span>
+          <select
+            className="rounded border border-slate-200 p-2"
+            value={draft.statut}
+            onChange={(e) => update('statut', e.target.value)}
+          >
+            {STATUTS.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium text-slate-700">Tags (séparés par des virgules)</span>
+          <input
+            className="rounded border border-slate-200 p-2"
+            value={(draft.tags || []).join(', ')}
+            onChange={(e) => updateTags(e.target.value)}
+          />
+        </label>
+      </div>
+
       {FIELDS.map(([field, label]) => (
         <label key={field} className="flex flex-col gap-1 text-sm">
           <span className="font-medium text-slate-700">{label}</span>

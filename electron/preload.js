@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('api', {
     list: () => ipcRenderer.invoke('sections:list'),
     updateStatus: (id, statut) => ipcRenderer.invoke('sections:updateStatus', id, statut),
     updateWordCount: (id, mots) => ipcRenderer.invoke('sections:updateWordCount', id, mots),
+    updateTarget: (id, mots) => ipcRenderer.invoke('sections:updateTarget', id, mots),
   },
   pomodoro: {
     start: (categorie) => ipcRenderer.invoke('pomodoro:start', categorie),
@@ -24,6 +25,7 @@ contextBridge.exposeInMainWorld('api', {
     list: (filters) => ipcRenderer.invoke('sources:list', filters),
     update: (id, patch) => ipcRenderer.invoke('sources:update', id, patch),
     exportBibtex: () => ipcRenderer.invoke('sources:exportBibtex'),
+    readPdf: (sourceId) => ipcRenderer.invoke('sources:readPdf', sourceId),
   },
   dialog: {
     openPdf: () => ipcRenderer.invoke('dialog:openPdf'),

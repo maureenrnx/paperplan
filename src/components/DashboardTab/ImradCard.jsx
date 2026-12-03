@@ -8,7 +8,7 @@ const STATUT_COLORS = {
   Validé: 'bg-emerald-100 text-emerald-700',
 }
 
-export default function ImradCard({ section, onStatusChange, onWordCountChange }) {
+export default function ImradCard({ section, onStatusChange, onWordCountChange, onTargetChange }) {
   const pct = section.mots_objectif > 0
     ? Math.min(100, Math.round((section.mots_actuels / section.mots_objectif) * 100))
     : 0
@@ -36,7 +36,14 @@ export default function ImradCard({ section, onStatusChange, onWordCountChange }
           value={section.mots_actuels}
           onChange={(e) => onWordCountChange(section.id, Number(e.target.value))}
         />
-        <span className="text-sm text-slate-500">/ {section.mots_objectif} mots</span>
+        <span className="text-sm text-slate-500">/</span>
+        <input
+          type="number"
+          className="w-24 rounded border border-slate-200 px-2 py-1 text-sm"
+          value={section.mots_objectif}
+          onChange={(e) => onTargetChange(section.id, Number(e.target.value))}
+        />
+        <span className="text-sm text-slate-500">mots objectif</span>
       </div>
       <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
         <div className="h-full bg-indigo-500" style={{ width: `${pct}%` }} />

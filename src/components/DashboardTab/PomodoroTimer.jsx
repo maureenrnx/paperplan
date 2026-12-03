@@ -1,66 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-
-const WORK_SEC = 25 * 60
-const BREAK_SEC = 5 * 60
+import { useEffect } from 'react'
+import { usePomodoroStore } from '../../store/usePomodoroStore.js'
 
 export default function PomodoroTimer() {
-  const [categorie, setCategorie] = useState('lecture')
-  const [phase, setPhase] = useState('travail')
-  const [secondsLeft, setSecondsLeft] = useState(WORK_SEC)
-  const [running, setRunning] = useState(false)
-  const [totals, setTotals] = useState({ lecture: 0, redaction: 0 })
-  const sessionIdRef = useRef(null)
-
-  const refreshTotals = async () => {
-    const t = await window.api.pomodoro.totals()
-    setTotals(t)
-  }
+  const { categorie, phase, secondsLeft, running, totals, setCategorie, start, pause, reset, refreshTotals } =
+    usePomodoroStore()
 
   useEffect(() => {
     refreshTotals()
-  }, [])
-
-  useEffect(() => {
-    if (!running) return undefined
-    const interval = setInterval(() => {
-      setSecondsLeft((s) => {
-        if (s <= 1) {
-          handlePhaseEnd()
-          return phase === 'travail' ? BREAK_SEC : WORK_SEC
-        }
-        return s - 1
-      })
-    }, 1000)
-    return () => clearInterval(interval)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, phase])
-
-  const handlePhaseEnd = async () => {
-    if (phase === 'travail' && sessionIdRef.current != null) {
-      await window.api.pomodoro.end(sessionIdRef.current, WORK_SEC / 60)
-      sessionIdRef.current = null
-      await refreshTotals()
-      setPhase('pause')
-    } else {
-      setPhase('travail')
-    }
-  }
-
-  const start = async () => {
-    if (phase === 'travail' && sessionIdRef.current == null) {
-      sessionIdRef.current = await window.api.pomodoro.start(categorie)
-    }
-    setRunning(true)
-  }
-
-  const pause = () => setRunning(false)
-
-  const reset = () => {
-    setRunning(false)
-    sessionIdRef.current = null
-    setPhase('travail')
-    setSecondsLeft(WORK_SEC)
-  }
+  }, [])
 
   const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0')
   const seconds = String(secondsLeft % 60).padStart(2, '0')

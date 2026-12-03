@@ -9,19 +9,35 @@ export default function Header() {
   const [ficheDeadline, setFicheDeadline] = useState(DEFAULT_FICHE_DEADLINE)
   const [soutenanceDeadline, setSoutenanceDeadline] = useState(DEFAULT_SOUTENANCE_DEADLINE)
 
+  const loadSettings = async () => {
+    const url = await window.api.settings.get('overleaf_url')
+    setOverleafUrl(url)
+    const fiche = await window.api.settings.get('fiche_deadline')
+    setFicheDeadline(fiche || DEFAULT_FICHE_DEADLINE)
+    const soutenance = await window.api.settings.get('soutenance_deadline')
+    setSoutenanceDeadline(soutenance || DEFAULT_SOUTENANCE_DEADLINE)
+  }
+
   useEffect(() => {
-    ;(async () => {
-      const url = await window.api.settings.get('overleaf_url')
-      setOverleafUrl(url)
-      const fiche = await window.api.settings.get('fiche_deadline')
-      if (fiche) setFicheDeadline(fiche)
-      const soutenance = await window.api.settings.get('soutenance_deadline')
-      if (soutenance) setSoutenanceDeadline(soutenance)
-    })()
+    loadSettings()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const openOverleaf = () => {
     if (overleafUrl) window.api.shell.openExternal(overleafUrl)
+  }
+
+  const openSettings = async () => {
+    const url = window.prompt('Lien Overleaf', overleafUrl || '')
+    if (url !== null) await window.api.settings.set('overleaf_url', url)
+
+    const fiche = window.prompt('Échéance fiche de lecture (AAAA-MM-JJ)', ficheDeadline)
+    if (fiche !== null) await window.api.settings.set('fiche_deadline', fiche)
+
+    const soutenance = window.prompt('Échéance rendu & soutenance (AAAA-MM-JJ)', soutenanceDeadline)
+    if (soutenance !== null) await window.api.settings.set('soutenance_deadline', soutenance)
+
+    await loadSettings()
   }
 
   return (
@@ -36,6 +52,9 @@ export default function Header() {
           disabled={!overleafUrl}
         >
           Overleaf
+        </button>
+        <button className="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm" onClick={openSettings}>
+          Paramètres
         </button>
       </div>
     </header>

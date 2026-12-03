@@ -3,7 +3,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { openDb } from '../../electron/db/db.js'
-import { createSource, listSources, importPdf } from '../../electron/ipc/sourcesIpc.js'
+import { createSource, listSources, importPdf, readPdfFile } from '../../electron/ipc/sourcesIpc.js'
 
 let db
 let uploadsDir
@@ -48,4 +48,21 @@ test('importPdf called twice with same-named file produces two distinct stored f
   expect(stored1).not.toBe(stored2)
   expect(fs.existsSync(stored1)).toBe(true)
   expect(fs.existsSync(stored2)).toBe(true)
+})
+
+test('readPdfFile returns the bytes of the imported PDF', () => {
+  const sourceFile = path.join(uploadsDir, 'origin', 'article.pdf')
+  fs.mkdirSync(path.dirname(sourceFile), { recursive: true })
+  fs.writeFileSync(sourceFile, '%PDF-1.4 fake-content')
+
+  const id = createSource(db, { titre: 'A', statut: 'a_lire' })
+  importPdf(db, id, sourceFile, uploadsDir)
+
+  const bytes = readPdfFile(db, id)
+  expect(Buffer.from(bytes).toString()).toBe('%PDF-1.4 fake-content')
+})
+
+test('readPdfFile throws when the source has no imported PDF yet', () => {
+  const id = createSource(db, { titre: 'No PDF', statut: 'a_lire' })
+  expect(() => readPdfFile(db, id)).toThrow()
 })

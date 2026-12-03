@@ -24,6 +24,11 @@ export default function DashboardTab() {
     await refresh()
   }
 
+  const handleTargetChange = async (id, mots) => {
+    await window.api.sections.updateTarget(id, mots)
+    await refresh()
+  }
+
   return (
     <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -33,6 +38,7 @@ export default function DashboardTab() {
             section={section}
             onStatusChange={handleStatusChange}
             onWordCountChange={handleWordCountChange}
+            onTargetChange={handleTargetChange}
           />
         ))}
       </div>

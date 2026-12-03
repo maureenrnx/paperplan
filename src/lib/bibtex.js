@@ -8,18 +8,38 @@ function slugifyKey(auteurs, annee) {
   return `${normalized || 'source'}${annee || ''}`
 }
 
-function entryFor(source) {
+function escapeBraces(value) {
+  return (value || '').replace(/([{}])/g, '\\$1')
+}
+
+function entryFor(source, key) {
   if (source.bibtex) return source.bibtex.trim()
-  const key = source.cle_citation || slugifyKey(source.auteurs, source.annee)
   return [
     `@article{${key},`,
-    `  title = {${source.titre || ''}},`,
-    `  author = {${source.auteurs || ''}},`,
+    `  title = {${escapeBraces(source.titre)}},`,
+    `  author = {${escapeBraces(source.auteurs)}},`,
     `  year = {${source.annee || ''}}`,
     `}`,
   ].join('\n')
 }
 
 export function generateBibtex(sources) {
-  return sources.map(entryFor).join('\n\n')
+  const usedKeys = new Set()
+  return sources
+    .map((source) => {
+      if (source.bibtex) return entryFor(source, null)
+      let key = source.cle_citation || slugifyKey(source.auteurs, source.annee)
+      if (!source.cle_citation) {
+        let suffix = ''
+        let n = 0
+        while (usedKeys.has(key + suffix)) {
+          n += 1
+          suffix = String.fromCharCode('a'.charCodeAt(0) + n - 1)
+        }
+        key = key + suffix
+      }
+      usedKeys.add(key)
+      return entryFor(source, key)
+    })
+    .join('\n\n')
 }

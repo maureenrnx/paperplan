@@ -1,8 +1,12 @@
 appId: com.dnalytics.mastertracker
 productName: Master Tracker
+directories:
+  output: release
 files:
-  - dist/**/*
+  - dist/index.html
+  - dist/assets/**/*
   - electron/**/*
+  - src/lib/**/*
   - package.json
 linux:
   target:

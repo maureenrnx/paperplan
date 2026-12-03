@@ -89,6 +89,14 @@ function importPdf(db, sourceId, sourcePath, uploadsDir) {
   return destPath
 }
 
+function readPdfFile(db, sourceId) {
+  const row = db.prepare('SELECT chemin_pdf FROM sources WHERE id = ?').get(sourceId)
+  if (!row || !row.chemin_pdf) {
+    throw new Error(`source ${sourceId} has no imported PDF`)
+  }
+  return fs.readFileSync(row.chemin_pdf)
+}
+
 function registerSourcesIpc(ipcMain, db, uploadsDir) {
   ipcMain.handle('sources:create', (_event, data) => createSource(db, data))
   ipcMain.handle('sources:importPdf', (_event, sourceId, filePath) =>
@@ -96,6 +104,7 @@ function registerSourcesIpc(ipcMain, db, uploadsDir) {
   )
   ipcMain.handle('sources:list', (_event, filters) => listSources(db, filters))
   ipcMain.handle('sources:update', (_event, id, patch) => updateSource(db, id, patch))
+  ipcMain.handle('sources:readPdf', (_event, sourceId) => readPdfFile(db, sourceId))
 }
 
 module.exports = {
@@ -103,5 +112,6 @@ module.exports = {
   listSources,
   updateSource,
   importPdf,
+  readPdfFile,
   registerSourcesIpc,
 }
