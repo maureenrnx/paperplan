@@ -23,7 +23,8 @@ function createWindow() {
 
 app.whenReady().then(() => {
   const db = openDb(path.join(app.getPath('userData'), 'master_tracker.db'))
-  registerAllIpc(ipcMain, db)
+  const uploadsDir = path.join(app.getPath('userData'), 'uploads')
+  registerAllIpc(ipcMain, db, uploadsDir)
   createWindow()
 
   app.on('activate', () => {

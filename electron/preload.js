@@ -18,4 +18,15 @@ contextBridge.exposeInMainWorld('api', {
     end: (sessionId, dureeMin) => ipcRenderer.invoke('pomodoro:end', sessionId, dureeMin),
     totals: () => ipcRenderer.invoke('pomodoro:totals'),
   },
+  sources: {
+    create: (data) => ipcRenderer.invoke('sources:create', data),
+    importPdf: (sourceId, filePath) => ipcRenderer.invoke('sources:importPdf', sourceId, filePath),
+    list: (filters) => ipcRenderer.invoke('sources:list', filters),
+    update: (id, patch) => ipcRenderer.invoke('sources:update', id, patch),
+    exportBibtex: () => ipcRenderer.invoke('sources:exportBibtex'),
+  },
+  dialog: {
+    openPdf: () => ipcRenderer.invoke('dialog:openPdf'),
+    saveBibtex: (content) => ipcRenderer.invoke('dialog:saveBibtex', content),
+  },
 })
