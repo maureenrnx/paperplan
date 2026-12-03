@@ -36,6 +36,7 @@ export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onTo
                 </div>
                 <div className="text-xs text-slate-500">
                   {task.phase} · priorité {task.priorite}
+                  {task.date_echeance && ` · échéance ${task.date_echeance}`}
                 </div>
               </div>
               <button
@@ -59,12 +60,13 @@ function NewTaskForm({ phases, priorites, onCreate }) {
       titre: form.titre.value,
       phase: form.phase.value,
       priorite: form.priorite.value,
+      date_echeance: form.date_echeance.value || null,
     })
     form.reset()
   }
 
   return (
-    <form className="flex gap-2 items-end" onSubmit={handleSubmit}>
+    <form className="flex flex-wrap gap-2 items-end" onSubmit={handleSubmit}>
       <input name="titre" placeholder="Nouvelle tâche" className="flex-1 rounded border border-slate-200 p-2 text-sm" required />
       <select name="phase" className="rounded border border-slate-200 p-2 text-sm">
         {phases.map((p) => (
@@ -80,6 +82,7 @@ function NewTaskForm({ phases, priorites, onCreate }) {
           </option>
         ))}
       </select>
+      <input name="date_echeance" type="date" className="rounded border border-slate-200 p-2 text-sm" />
       <button className="px-3 py-2 rounded-lg bg-indigo-500 text-white text-sm">Ajouter</button>
     </form>
   )

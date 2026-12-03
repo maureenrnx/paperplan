@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
+import 'react-pdf/dist/esm/Page/TextLayer.css'
+import 'react-pdf/dist/esm/Page/AnnotationLayer.css'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -10,11 +12,13 @@ export default function PdfViewer({ sourceId, filePath }) {
   const [numPages, setNumPages] = useState(null)
   const [pageNumber, setPageNumber] = useState(1)
   const [pdfData, setPdfData] = useState(null)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     setNumPages(null)
     setPageNumber(1)
     setPdfData(null)
+    setError(null)
     if (!filePath || sourceId == null) return
     let cancelled = false
     window.api.sources.readPdf(sourceId).then((bytes) => {
@@ -29,15 +33,28 @@ export default function PdfViewer({ sourceId, filePath }) {
     return <div className="flex-1 flex items-center justify-center text-slate-400">Aucun PDF importé</div>
   }
 
+  // Keep this object's identity stable across re-renders (e.g. the one onLoadSuccess
+  // triggers) — a fresh { data: pdfData } literal on every render makes react-pdf think
+  // the file changed and reload it, reusing the same now-detached ArrayBuffer.
+  const file = useMemo(() => (pdfData ? { data: pdfData } : null), [pdfData])
+
   if (!pdfData) {
     return <div className="flex-1 flex items-center justify-center text-slate-400">Chargement du PDF…</div>
   }
 
   return (
     <div className="flex-1 flex flex-col items-center overflow-auto bg-slate-100 rounded-xl p-2">
-      <Document file={{ data: pdfData }} onLoadSuccess={({ numPages: n }) => setNumPages(n)}>
-        <Page pageNumber={pageNumber} />
+      <Document
+        file={file}
+        onLoadSuccess={({ numPages: n }) => setNumPages(n)}
+        onLoadError={(err) => setError(`Document: ${err?.message || err}`)}
+      >
+        <Page
+          pageNumber={pageNumber}
+          onRenderError={(err) => setError(`Page: ${err?.message || err}`)}
+        />
       </Document>
+      {error && <div className="text-xs text-corail-700 bg-corail-50 rounded p-2 mt-2 max-w-full break-words">{error}</div>}
       {numPages && (
         <div className="flex items-center gap-2 mt-2">
           <button

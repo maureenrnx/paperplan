@@ -3,6 +3,8 @@ import JournalEntryForm from './JournalEntryForm.jsx'
 
 export default function JournalTab() {
   const [entries, setEntries] = useState([])
+  const [convertingId, setConvertingId] = useState(null)
+  const [taskTitre, setTaskTitre] = useState('')
 
   const refresh = async () => {
     const list = await window.api.journal.list()
@@ -18,16 +20,22 @@ export default function JournalTab() {
     await refresh()
   }
 
-  const handleConvertToTask = async (entry) => {
+  const startConvert = (entry) => {
     const firstLine = (entry.contenu || '').split('\n')[0].slice(0, 120)
-    const titre = window.prompt('Titre de la tâche ?', firstLine)
-    if (!titre) return
+    setConvertingId(entry.id)
+    setTaskTitre(firstLine)
+  }
+
+  const confirmConvert = async (entry) => {
+    if (!taskTitre.trim()) return
     await window.api.tasks.create({
-      titre,
+      titre: taskTitre.trim(),
       phase: 'Rédaction',
       priorite: 'moyenne',
       source_note_id: entry.id,
     })
+    setConvertingId(null)
+    setTaskTitre('')
   }
 
   return (
@@ -41,12 +49,35 @@ export default function JournalTab() {
               <span className="text-sm font-medium text-indigo-600">{entry.date}</span>
               <button
                 className="text-sm px-3 py-1 rounded-full bg-violet-100 text-violet-700"
-                onClick={() => handleConvertToTask(entry)}
+                onClick={() => startConvert(entry)}
               >
                 Convertir en tâche
               </button>
             </div>
             <p className="text-slate-700 whitespace-pre-wrap mt-2">{entry.contenu}</p>
+
+            {convertingId === entry.id && (
+              <div className="flex gap-2 mt-3 border-t border-slate-100 pt-3">
+                <input
+                  className="flex-1 rounded border border-slate-200 p-2 text-sm"
+                  value={taskTitre}
+                  onChange={(e) => setTaskTitre(e.target.value)}
+                  autoFocus
+                />
+                <button
+                  className="px-3 py-2 rounded-lg bg-indigo-500 text-white text-sm"
+                  onClick={() => confirmConvert(entry)}
+                >
+                  Créer la tâche
+                </button>
+                <button
+                  className="px-3 py-2 rounded-lg bg-slate-100 text-sm"
+                  onClick={() => setConvertingId(null)}
+                >
+                  Annuler
+                </button>
+              </div>
+            )}
           </li>
         ))}
       </ul>

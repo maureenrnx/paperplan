@@ -16,14 +16,17 @@ const STATUTS = [
 
 export default function SourceForm({ source, onSave }) {
   const [draft, setDraft] = useState(source)
+  const [tagsText, setTagsText] = useState((source.tags || []).join(', '))
 
   useEffect(() => {
     setDraft(source)
+    setTagsText((source.tags || []).join(', '))
   }, [source])
 
   const update = (field, value) => setDraft((d) => ({ ...d, [field]: value }))
 
-  const updateTags = (value) =>
+  const updateTags = (value) => {
+    setTagsText(value)
     update(
       'tags',
       value
@@ -31,6 +34,7 @@ export default function SourceForm({ source, onSave }) {
         .map((t) => t.trim())
         .filter(Boolean)
     )
+  }
 
   const addCitation = () =>
     update('citations_extraits', [...(draft.citations_extraits || []), { texte: '', page: '' }])
@@ -93,7 +97,7 @@ export default function SourceForm({ source, onSave }) {
           <span className="font-medium text-slate-700">Tags (séparés par des virgules)</span>
           <input
             className="rounded border border-slate-200 p-2"
-            value={(draft.tags || []).join(', ')}
+            value={tagsText}
             onChange={(e) => updateTags(e.target.value)}
           />
         </label>

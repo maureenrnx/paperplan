@@ -9,6 +9,7 @@ function currentYearMonth() {
 
 export default function TasksTab() {
   const [tasks, setTasks] = useState([])
+  const [allTasks, setAllTasks] = useState([])
   const [phaseFilter, setPhaseFilter] = useState(null)
   const [milestones, setMilestones] = useState([])
   const [yearMonth, setYearMonth] = useState(currentYearMonth())
@@ -16,6 +17,9 @@ export default function TasksTab() {
   const refreshTasks = async () => {
     const list = await window.api.tasks.list(phaseFilter ? { phase: phaseFilter } : undefined)
     setTasks(list)
+    // The calendar shows every task's due date regardless of the list's phase filter.
+    const all = phaseFilter ? await window.api.tasks.list() : list
+    setAllTasks(all)
   }
 
   const refreshMilestones = async () => {
@@ -62,6 +66,7 @@ export default function TasksTab() {
       <div>
         <CalendarView
           milestones={milestones}
+          tasks={allTasks}
           yearMonth={yearMonth}
           onMonthChange={setYearMonth}
           onAddMilestone={handleAddMilestone}
