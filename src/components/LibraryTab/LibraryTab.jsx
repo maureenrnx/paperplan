@@ -44,6 +44,12 @@ export default function LibraryTab() {
     }
   }
 
+  const handleDelete = async (id) => {
+    await window.api.sources.delete(id)
+    if (selectedId === id) setSelectedId(null)
+    await refresh()
+  }
+
   const exportBib = async () => {
     try {
       const content = await window.api.sources.exportBibtex()
@@ -79,6 +85,7 @@ export default function LibraryTab() {
             onSelect={setSelectedId}
             statutFilter={statutFilter}
             onStatutFilterChange={setStatutFilter}
+            onDelete={handleDelete}
           />
         </div>
         {selected && <SourceSplitView source={selected} onSave={handleSave} />}

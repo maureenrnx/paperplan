@@ -3,7 +3,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { openDb } from '../../electron/db/db.js'
-import { createSource, listSources, importPdf, readPdfFile } from '../../electron/ipc/sourcesIpc.js'
+import { createSource, listSources, importPdf, readPdfFile, deleteSource } from '../../electron/ipc/sourcesIpc.js'
 
 let db
 let uploadsDir
@@ -65,4 +65,24 @@ test('readPdfFile returns the bytes of the imported PDF', () => {
 test('readPdfFile throws when the source has no imported PDF yet', () => {
   const id = createSource(db, { titre: 'No PDF', statut: 'a_lire' })
   expect(() => readPdfFile(db, id)).toThrow()
+})
+
+test('deleteSource removes the row and its imported PDF file', () => {
+  const sourceFile = path.join(uploadsDir, 'origin', 'article.pdf')
+  fs.mkdirSync(path.dirname(sourceFile), { recursive: true })
+  fs.writeFileSync(sourceFile, '%PDF-1.4 fake')
+
+  const id = createSource(db, { titre: 'À supprimer', statut: 'a_lire' })
+  const stored = importPdf(db, id, sourceFile, uploadsDir)
+  expect(fs.existsSync(stored)).toBe(true)
+
+  deleteSource(db, id)
+
+  expect(listSources(db).find((s) => s.id === id)).toBeUndefined()
+  expect(fs.existsSync(stored)).toBe(false)
+})
+
+test('deleteSource on a source with no imported PDF does not throw', () => {
+  const id = createSource(db, { titre: 'Sans PDF', statut: 'a_lire' })
+  expect(() => deleteSource(db, id)).not.toThrow()
 })

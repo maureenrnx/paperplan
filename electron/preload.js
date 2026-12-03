@@ -30,6 +30,7 @@ contextBridge.exposeInMainWorld('api', {
     update: (id, patch) => ipcRenderer.invoke('sources:update', id, patch),
     exportBibtex: () => ipcRenderer.invoke('sources:exportBibtex'),
     readPdf: (sourceId) => ipcRenderer.invoke('sources:readPdf', sourceId),
+    delete: (id) => ipcRenderer.invoke('sources:delete', id),
   },
   dialog: {
     openPdf: () => ipcRenderer.invoke('dialog:openPdf'),

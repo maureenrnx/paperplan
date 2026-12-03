@@ -97,6 +97,14 @@ function readPdfFile(db, sourceId) {
   return fs.readFileSync(row.chemin_pdf)
 }
 
+function deleteSource(db, id) {
+  const row = db.prepare('SELECT chemin_pdf FROM sources WHERE id = ?').get(id)
+  db.prepare('DELETE FROM sources WHERE id = ?').run(id)
+  if (row && row.chemin_pdf) {
+    fs.rmSync(row.chemin_pdf, { force: true })
+  }
+}
+
 function registerSourcesIpc(ipcMain, db, uploadsDir) {
   ipcMain.handle('sources:create', (_event, data) => createSource(db, data))
   ipcMain.handle('sources:importPdf', (_event, sourceId, filePath) =>
@@ -105,6 +113,7 @@ function registerSourcesIpc(ipcMain, db, uploadsDir) {
   ipcMain.handle('sources:list', (_event, filters) => listSources(db, filters))
   ipcMain.handle('sources:update', (_event, id, patch) => updateSource(db, id, patch))
   ipcMain.handle('sources:readPdf', (_event, sourceId) => readPdfFile(db, sourceId))
+  ipcMain.handle('sources:delete', (_event, id) => deleteSource(db, id))
 }
 
 module.exports = {
@@ -113,5 +122,6 @@ module.exports = {
   updateSource,
   importPdf,
   readPdfFile,
+  deleteSource,
   registerSourcesIpc,
 }

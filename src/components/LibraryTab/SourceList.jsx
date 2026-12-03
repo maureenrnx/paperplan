@@ -1,8 +1,9 @@
 import { useSettingsStore } from '../../store/useSettingsStore.js'
+import DeleteButton from '../DeleteButton.jsx'
 
 const STATUTS = ['a_lire', 'en_cours', 'fiche', 'cite']
 
-export default function SourceList({ sources, selectedId, onSelect, statutFilter, onStatutFilterChange }) {
+export default function SourceList({ sources, selectedId, onSelect, statutFilter, onStatutFilterChange, onDelete }) {
   const t = useSettingsStore((s) => s.t)
 
   return (
@@ -27,22 +28,30 @@ export default function SourceList({ sources, selectedId, onSelect, statutFilter
       <ul className="flex flex-col gap-2">
         {sources.map((source) => (
           <li key={source.id}>
-            <button
-              className={`w-full text-left rounded-lg px-3 py-2 ${
+            <div
+              role="button"
+              tabIndex={0}
+              className={`w-full text-left rounded-lg px-3 py-2 flex items-start justify-between gap-2 cursor-pointer ${
                 selectedId === source.id ? 'bg-indigo-100' : 'bg-white hover:bg-slate-50'
               } shadow-sm`}
               onClick={() => onSelect(source.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') onSelect(source.id)
+              }}
             >
-              <div className="font-medium text-slate-800">{source.titre || t('source.untitled')}</div>
-              <div className="text-xs text-slate-500">{t(`library.status.${source.statut}`)}</div>
-              <div className="flex gap-1 mt-1 flex-wrap">
-                {(source.tags || []).map((tag) => (
-                  <span key={tag} className="text-xs bg-violet-100 text-violet-700 rounded-full px-2 py-0.5">
-                    {tag}
-                  </span>
-                ))}
+              <div className="min-w-0">
+                <div className="font-medium text-slate-800">{source.titre || t('source.untitled')}</div>
+                <div className="text-xs text-slate-500">{t(`library.status.${source.statut}`)}</div>
+                <div className="flex gap-1 mt-1 flex-wrap">
+                  {(source.tags || []).map((tag) => (
+                    <span key={tag} className="text-xs bg-violet-100 text-violet-700 rounded-full px-2 py-0.5">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </button>
+              <DeleteButton onConfirm={() => onDelete(source.id)} />
+            </div>
           </li>
         ))}
       </ul>
