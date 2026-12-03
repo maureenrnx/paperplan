@@ -1,4 +1,8 @@
+import { useSettingsStore } from '../../store/useSettingsStore.js'
+
 export default function SlidePlanner({ slides, onCreate, onMove }) {
+  const t = useSettingsStore((s) => s.t)
+
   const handleSubmit = (e) => {
     e.preventDefault()
     const form = e.target
@@ -14,13 +18,25 @@ export default function SlidePlanner({ slides, onCreate, onMove }) {
   return (
     <div className="flex flex-col gap-3">
       <form className="bg-white rounded-xl shadow-sm p-4 flex flex-col gap-2" onSubmit={handleSubmit}>
-        <input name="titre" placeholder="Titre de la slide" className="rounded border border-slate-200 p-2 text-sm" required />
-        <textarea name="idees_cles" placeholder="Idées clés à dire" className="rounded border border-slate-200 p-2 text-sm" rows={2} />
+        <input
+          name="titre"
+          placeholder={t('presentation.slideTitlePlaceholder')}
+          className="rounded border border-slate-200 p-2 text-sm"
+          required
+        />
+        <textarea
+          name="idees_cles"
+          placeholder={t('presentation.slideIdeasPlaceholder')}
+          className="rounded border border-slate-200 p-2 text-sm"
+          rows={2}
+        />
         <label className="text-sm flex items-center gap-2">
-          Durée cible (secondes)
+          {t('presentation.targetDuration')}
           <input name="duree_cible_sec" type="number" defaultValue={60} className="w-24 rounded border border-slate-200 p-1" />
         </label>
-        <button className="self-start px-4 py-2 rounded-lg bg-indigo-500 text-white text-sm">Ajouter une slide</button>
+        <button className="self-start px-4 py-2 rounded-lg bg-indigo-500 text-white text-sm">
+          {t('presentation.addSlide')}
+        </button>
       </form>
 
       <ul className="flex flex-col gap-2">

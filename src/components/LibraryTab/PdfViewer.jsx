@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/esm/Page/TextLayer.css'
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css'
+import { useSettingsStore } from '../../store/useSettingsStore.js'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -13,6 +14,7 @@ export default function PdfViewer({ sourceId, filePath }) {
   const [pageNumber, setPageNumber] = useState(1)
   const [pdfData, setPdfData] = useState(null)
   const [error, setError] = useState(null)
+  const t = useSettingsStore((s) => s.t)
 
   useEffect(() => {
     setNumPages(null)
@@ -29,17 +31,18 @@ export default function PdfViewer({ sourceId, filePath }) {
     }
   }, [sourceId, filePath])
 
-  if (!filePath) {
-    return <div className="flex-1 flex items-center justify-center text-slate-400">Aucun PDF importé</div>
-  }
-
   // Keep this object's identity stable across re-renders (e.g. the one onLoadSuccess
   // triggers) — a fresh { data: pdfData } literal on every render makes react-pdf think
   // the file changed and reload it, reusing the same now-detached ArrayBuffer.
+  // Computed unconditionally (before any early return) to respect the Rules of Hooks.
   const file = useMemo(() => (pdfData ? { data: pdfData } : null), [pdfData])
 
+  if (!filePath) {
+    return <div className="flex-1 flex items-center justify-center text-slate-400">{t('source.noPdf')}</div>
+  }
+
   if (!pdfData) {
-    return <div className="flex-1 flex items-center justify-center text-slate-400">Chargement du PDF…</div>
+    return <div className="flex-1 flex items-center justify-center text-slate-400">{t('source.pdfLoading')}</div>
   }
 
   return (

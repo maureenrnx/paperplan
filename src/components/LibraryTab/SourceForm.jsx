@@ -1,22 +1,13 @@
 import { useEffect, useState } from 'react'
+import { useSettingsStore } from '../../store/useSettingsStore.js'
 
-const FIELDS = [
-  ['problematique', 'Problématique'],
-  ['methodologie', 'Méthodologie'],
-  ['resultats_cles', 'Résultats clés'],
-  ['limites', 'Limites / Critiques'],
-]
-
-const STATUTS = [
-  ['a_lire', 'À lire'],
-  ['en_cours', 'En cours'],
-  ['fiche', 'Fiché'],
-  ['cite', 'Cité'],
-]
+const FIELDS = ['problematique', 'methodologie', 'resultats_cles', 'limites']
+const STATUTS = ['a_lire', 'en_cours', 'fiche', 'cite']
 
 export default function SourceForm({ source, onSave, onCancel }) {
   const [draft, setDraft] = useState(source)
   const [tagsText, setTagsText] = useState((source.tags || []).join(', '))
+  const t = useSettingsStore((s) => s.t)
 
   useEffect(() => {
     setDraft(source)
@@ -31,7 +22,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
       'tags',
       value
         .split(',')
-        .map((t) => t.trim())
+        .map((tag) => tag.trim())
         .filter(Boolean)
     )
   }
@@ -50,7 +41,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
   return (
     <div className="flex-1 flex flex-col gap-3 overflow-auto">
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium text-slate-700">Titre</span>
+        <span className="font-medium text-slate-700">{t('source.field.titre')}</span>
         <input
           className="rounded border border-slate-200 p-2"
           value={draft.titre || ''}
@@ -60,7 +51,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
 
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">Auteurs</span>
+          <span className="font-medium text-slate-700">{t('source.field.auteurs')}</span>
           <input
             className="rounded border border-slate-200 p-2"
             value={draft.auteurs || ''}
@@ -68,7 +59,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">Année</span>
+          <span className="font-medium text-slate-700">{t('source.field.annee')}</span>
           <input
             type="number"
             className="rounded border border-slate-200 p-2"
@@ -80,21 +71,21 @@ export default function SourceForm({ source, onSave, onCancel }) {
 
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">Statut</span>
+          <span className="font-medium text-slate-700">{t('source.field.statut')}</span>
           <select
             className="rounded border border-slate-200 p-2"
             value={draft.statut}
             onChange={(e) => update('statut', e.target.value)}
           >
-            {STATUTS.map(([value, label]) => (
+            {STATUTS.map((value) => (
               <option key={value} value={value}>
-                {label}
+                {t(`library.status.${value}`)}
               </option>
             ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">Tags (séparés par des virgules)</span>
+          <span className="font-medium text-slate-700">{t('source.field.tags')}</span>
           <input
             className="rounded border border-slate-200 p-2"
             value={tagsText}
@@ -103,9 +94,9 @@ export default function SourceForm({ source, onSave, onCancel }) {
         </label>
       </div>
 
-      {FIELDS.map(([field, label]) => (
+      {FIELDS.map((field) => (
         <label key={field} className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">{label}</span>
+          <span className="font-medium text-slate-700">{t(`source.field.${field}`)}</span>
           <textarea
             className="rounded border border-slate-200 p-2"
             rows={2}
@@ -117,22 +108,22 @@ export default function SourceForm({ source, onSave, onCancel }) {
 
       <div>
         <div className="flex items-center justify-between">
-          <span className="font-medium text-slate-700 text-sm">Citations & Passages clés</span>
+          <span className="font-medium text-slate-700 text-sm">{t('source.citationsTitle')}</span>
           <button className="text-sm text-indigo-600" onClick={addCitation}>
-            + Ajouter
+            {t('source.addCitation')}
           </button>
         </div>
         {(draft.citations_extraits || []).map((c, i) => (
           <div key={i} className="flex gap-2 mt-1">
             <input
               className="flex-1 rounded border border-slate-200 p-1 text-sm"
-              placeholder="Extrait"
+              placeholder={t('source.citationExtractPlaceholder')}
               value={c.texte}
               onChange={(e) => updateCitation(i, 'texte', e.target.value)}
             />
             <input
               className="w-16 rounded border border-slate-200 p-1 text-sm"
-              placeholder="p."
+              placeholder={t('source.citationPagePlaceholder')}
               value={c.page}
               onChange={(e) => updateCitation(i, 'page', e.target.value)}
             />
@@ -141,7 +132,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
       </div>
 
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium text-slate-700">Clé de citation</span>
+        <span className="font-medium text-slate-700">{t('source.citeKey')}</span>
         <input
           className="rounded border border-slate-200 p-2"
           value={draft.cle_citation || ''}
@@ -150,7 +141,7 @@ export default function SourceForm({ source, onSave, onCancel }) {
       </label>
 
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium text-slate-700">Code BibTeX</span>
+        <span className="font-medium text-slate-700">{t('source.bibtexCode')}</span>
         <textarea
           className="rounded border border-slate-200 p-2 font-mono text-xs"
           rows={4}
@@ -161,10 +152,10 @@ export default function SourceForm({ source, onSave, onCancel }) {
 
       <div className="flex gap-2">
         <button className="px-4 py-2 rounded-lg bg-indigo-500 text-white" onClick={save}>
-          Enregistrer la fiche
+          {t('source.saveNote')}
         </button>
         <button type="button" className="px-4 py-2 rounded-lg bg-slate-100 text-slate-600" onClick={onCancel}>
-          Annuler
+          {t('header.cancel')}
         </button>
       </div>
     </div>

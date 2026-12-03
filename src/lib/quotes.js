@@ -35,3 +35,38 @@ export const quotePool = [
   "La régularité du Pomodoro construit ce que l'urgence ne peut pas improviser.",
   "Terminer une section, même imparfaite, vaut mieux que la peaufiner à l'infini sans la finir.",
 ]
+
+// Authored (not translated verbatim) English equivalents, same length so pickQuoteForDate
+// lands on the same conceptual quote for a given date regardless of language.
+export const quotePoolEn = [
+  'A page written beats a perfect idea never put down.',
+  'Research moves forward through small proofs, not grand certainties.',
+  'Every re-read makes the argument a little more solid.',
+  'Methodical doubt is a tool, not an obstacle.',
+  'A clear paragraph today saves three confused ones tomorrow.',
+  'Perseverance turns drafts into demonstrations.',
+  "Citing is building on the shoulders of those who searched before you.",
+  'A well-described protocol defends itself against criticism.',
+  'Rigor is not the enemy of creativity — it makes it credible.',
+  'Every piece of data analyzed brings you closer to the answer.',
+  'An honest methodology beats a result that looks too good.',
+  'The paper is built sentence by sentence, not in one breath.',
+  'One good research question is worth a thousand approximate answers.',
+  "Your advisor's feedback is a gift, not a punishment.",
+  'Time invested in the bibliography shows in every argument.',
+  'A well-analyzed negative result advances science as much as a success.',
+  'Clarity of writing is a form of respect for the reader.',
+  'Every reading note is a brick in the final structure.',
+  "Daily discipline beats waiting for inspiration.",
+  'A precise plan turns blank-page anxiety into a to-do list.',
+  'Constructive criticism refines the idea, it does not destroy it.',
+  'Moving one paragraph forward today is still moving forward.',
+  'The defense is prepared from the very first line of the introduction.',
+  'A number without method is just an opinion in disguise.',
+  "A researcher's patience is as valuable as their intuition.",
+  'Every critical re-read is practice for the oral defense.',
+  'Scientific humility starts with admitting the limits of your study.',
+  'A good summary proves you truly understood your own work.',
+  'Pomodoro regularity builds what urgency cannot improvise.',
+  'Finishing a section, even imperfectly, beats polishing it forever without finishing.',
+]

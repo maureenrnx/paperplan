@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import SourceList from './SourceList.jsx'
 import SourceSplitView from './SourceSplitView.jsx'
+import { useSettingsStore } from '../../store/useSettingsStore.js'
 
 export default function LibraryTab() {
   const [sources, setSources] = useState([])
   const [selectedId, setSelectedId] = useState(null)
   const [statutFilter, setStatutFilter] = useState(null)
+  const t = useSettingsStore((s) => s.t)
 
   const refresh = async () => {
     const list = await window.api.sources.list(statutFilter ? { statut: statutFilter } : undefined)
@@ -29,7 +31,7 @@ export default function LibraryTab() {
       await refresh()
       setSelectedId(id)
     } catch (err) {
-      window.alert(`Échec de l'import du PDF : ${err.message || err}`)
+      window.alert(`${t('library.importFailed')}: ${err.message || err}`)
     }
   }
 
@@ -38,7 +40,7 @@ export default function LibraryTab() {
       await window.api.sources.update(draft.id, draft)
       await refresh()
     } catch (err) {
-      window.alert(`Échec de l'enregistrement de la fiche : ${err.message || err}`)
+      window.alert(`${t('library.saveFailed')}: ${err.message || err}`)
     }
   }
 
@@ -52,20 +54,20 @@ export default function LibraryTab() {
       }
       await window.api.dialog.saveBibtex(content)
     } catch (err) {
-      window.alert(`Échec de l'export BibTeX : ${err.message || err}`)
+      window.alert(`${t('library.exportFailed')}: ${err.message || err}`)
     }
   }
 
   return (
     <div className="p-6 flex flex-col gap-4 h-full">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-slate-800">Bibliothèque & Fiches de lecture</h2>
+        <h2 className="text-xl font-semibold text-slate-800">{t('library.title')}</h2>
         <div className="flex gap-2">
           <button className="px-4 py-2 rounded-lg bg-emerald-500 text-white" onClick={importNewSource}>
-            Importer un PDF
+            {t('library.importPdf')}
           </button>
           <button className="px-4 py-2 rounded-lg bg-violet-500 text-white" onClick={exportBib}>
-            Exporter tout le .bib
+            {t('library.exportBib')}
           </button>
         </div>
       </div>

@@ -1,14 +1,17 @@
-const STATUTS = ['À commencer', 'Brouillon', 'En cours', 'Relecture promoteur', 'Validé']
+import { useSettingsStore } from '../../store/useSettingsStore.js'
+
+const STATUTS = ['a_commencer', 'brouillon', 'en_cours', 'relecture_promoteur', 'valide']
 
 const STATUT_COLORS = {
-  'À commencer': 'bg-slate-100 text-slate-600',
-  Brouillon: 'bg-corail-100 text-corail-700',
-  'En cours': 'bg-indigo-100 text-indigo-700',
-  'Relecture promoteur': 'bg-violet-100 text-violet-700',
-  Validé: 'bg-emerald-100 text-emerald-700',
+  a_commencer: 'bg-slate-100 text-slate-600',
+  brouillon: 'bg-corail-100 text-corail-700',
+  en_cours: 'bg-indigo-100 text-indigo-700',
+  relecture_promoteur: 'bg-violet-100 text-violet-700',
+  valide: 'bg-emerald-100 text-emerald-700',
 }
 
 export default function ImradCard({ section, onStatusChange, onWordCountChange, onTargetChange }) {
+  const t = useSettingsStore((s) => s.t)
   const pct = section.mots_objectif > 0
     ? Math.min(100, Math.round((section.mots_actuels / section.mots_objectif) * 100))
     : 0
@@ -24,7 +27,7 @@ export default function ImradCard({ section, onStatusChange, onWordCountChange, 
         >
           {STATUTS.map((s) => (
             <option key={s} value={s}>
-              {s}
+              {t(`imrad.status.${s}`)}
             </option>
           ))}
         </select>
@@ -43,7 +46,7 @@ export default function ImradCard({ section, onStatusChange, onWordCountChange, 
           value={section.mots_objectif}
           onChange={(e) => onTargetChange(section.id, Number(e.target.value))}
         />
-        <span className="text-sm text-slate-500">mots objectif</span>
+        <span className="text-sm text-slate-500">{t('imrad.wordsObjective')}</span>
       </div>
       <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
         <div className="h-full bg-indigo-500" style={{ width: `${pct}%` }} />

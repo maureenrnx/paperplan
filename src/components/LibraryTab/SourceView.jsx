@@ -1,9 +1,4 @@
-const STATUT_LABELS = {
-  a_lire: 'À lire',
-  en_cours: 'En cours',
-  fiche: 'Fiché',
-  cite: 'Cité',
-}
+import { useSettingsStore } from '../../store/useSettingsStore.js'
 
 const STATUT_COLORS = {
   a_lire: 'bg-slate-100 text-slate-600',
@@ -12,12 +7,7 @@ const STATUT_COLORS = {
   cite: 'bg-violet-100 text-violet-700',
 }
 
-const FIELDS = [
-  ['problematique', 'Problématique'],
-  ['methodologie', 'Méthodologie'],
-  ['resultats_cles', 'Résultats clés'],
-  ['limites', 'Limites / Critiques'],
-]
+const FIELDS = ['problematique', 'methodologie', 'resultats_cles', 'limites']
 
 function Section({ label, children }) {
   return (
@@ -29,17 +19,18 @@ function Section({ label, children }) {
 }
 
 export default function SourceView({ source, onEdit }) {
-  const hasAnyNote = FIELDS.some(([field]) => source[field])
+  const t = useSettingsStore((s) => s.t)
+  const hasAnyNote = FIELDS.some((field) => source[field])
 
   return (
     <div className="flex-1 flex flex-col gap-4 overflow-auto">
       <div>
-        <h3 className="text-lg font-semibold text-slate-900 leading-snug">{source.titre || '(sans titre)'}</h3>
+        <h3 className="text-lg font-semibold text-slate-900 leading-snug">{source.titre || t('source.untitled')}</h3>
         <div className="flex flex-wrap items-center gap-2 mt-2 text-sm text-slate-600">
-          <span>{source.auteurs || 'Auteurs inconnus'}</span>
+          <span>{source.auteurs || t('source.unknownAuthors')}</span>
           {source.annee && <span className="text-slate-400">· {source.annee}</span>}
           <span className={`text-xs rounded-full px-2 py-0.5 ${STATUT_COLORS[source.statut] || 'bg-slate-100'}`}>
-            {STATUT_LABELS[source.statut] || source.statut}
+            {t(`library.status.${source.statut}`)}
           </span>
         </div>
         {(source.tags || []).length > 0 && (
@@ -55,20 +46,20 @@ export default function SourceView({ source, onEdit }) {
 
       {hasAnyNote ? (
         <div className="flex flex-col gap-3">
-          {FIELDS.map(([field, label]) =>
+          {FIELDS.map((field) =>
             source[field] ? (
-              <Section key={field} label={label}>
+              <Section key={field} label={t(`source.field.${field}`)}>
                 <p className="text-sm text-slate-700 whitespace-pre-wrap">{source[field]}</p>
               </Section>
             ) : null
           )}
         </div>
       ) : (
-        <p className="text-sm text-slate-400 italic">Pas encore de fiche de lecture — cliquez sur Modifier pour la remplir.</p>
+        <p className="text-sm text-slate-400 italic">{t('source.noNotesYet')}</p>
       )}
 
       {(source.citations_extraits || []).length > 0 && (
-        <Section label="Citations & Passages clés">
+        <Section label={t('source.citationsTitle')}>
           <ul className="flex flex-col gap-1">
             {source.citations_extraits.map((c, i) => (
               <li key={i} className="text-sm text-slate-700">
@@ -81,7 +72,7 @@ export default function SourceView({ source, onEdit }) {
       )}
 
       {(source.cle_citation || source.bibtex) && (
-        <Section label="Citation BibTeX">
+        <Section label={t('source.bibtexTitle')}>
           <div className="bg-slate-50 rounded-lg p-3 flex flex-col gap-1">
             {source.cle_citation && (
               <span className="text-sm font-mono text-indigo-700">{source.cle_citation}</span>
@@ -97,7 +88,7 @@ export default function SourceView({ source, onEdit }) {
         className="self-start px-4 py-2 rounded-lg bg-indigo-500 text-white mt-auto"
         onClick={onEdit}
       >
-        Modifier la fiche
+        {t('source.editButton')}
       </button>
     </div>
   )

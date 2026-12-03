@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react'
 import { formatCountdown } from '../lib/time.js'
+import { useSettingsStore } from '../store/useSettingsStore.js'
 
 export default function Countdown({ label, targetDateISO, onSave }) {
   const [editing, setEditing] = useState(false)
   const [draftDate, setDraftDate] = useState(targetDateISO)
+  const t = useSettingsStore((s) => s.t)
+  const language = useSettingsStore((s) => s.language)
 
   useEffect(() => {
     setDraftDate(targetDateISO)
   }, [targetDateISO])
 
-  const { days, label: countdownLabel } = formatCountdown(targetDateISO, new Date().toISOString())
+  const { days, label: countdownLabel } = formatCountdown(targetDateISO, new Date().toISOString(), language)
 
   const submit = (e) => {
     e.preventDefault()
@@ -46,10 +49,10 @@ export default function Countdown({ label, targetDateISO, onSave }) {
           </label>
           <div className="flex gap-2 justify-end">
             <button type="button" className="px-2 py-1 rounded bg-slate-100 text-xs" onClick={() => setEditing(false)}>
-              Annuler
+              {t('header.cancel')}
             </button>
             <button type="submit" className="px-2 py-1 rounded bg-indigo-500 text-white text-xs">
-              Enregistrer
+              {t('header.save')}
             </button>
           </div>
         </form>

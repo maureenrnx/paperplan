@@ -1,8 +1,12 @@
+import { useSettingsStore } from '../../store/useSettingsStore.js'
+
 function today() {
   return new Date().toISOString().slice(0, 10)
 }
 
 export default function JournalEntryForm({ onCreate }) {
+  const t = useSettingsStore((s) => s.t)
+
   const handleSubmit = (e) => {
     e.preventDefault()
     const form = e.target
@@ -21,13 +25,13 @@ export default function JournalEntryForm({ onCreate }) {
       />
       <textarea
         name="contenu"
-        placeholder="Compte-rendu / retour du promoteur..."
+        placeholder={t('journal.entryPlaceholder')}
         className="rounded border border-slate-200 p-2 text-sm"
         rows={3}
         required
       />
       <button className="self-start px-4 py-2 rounded-lg bg-indigo-500 text-white text-sm">
-        Ajouter au journal
+        {t('journal.add')}
       </button>
     </form>
   )
