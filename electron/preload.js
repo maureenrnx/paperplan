@@ -39,6 +39,7 @@ contextBridge.exposeInMainWorld('api', {
     create: (data) => ipcRenderer.invoke('tasks:create', data),
     list: (filters) => ipcRenderer.invoke('tasks:list', filters),
     updateStatus: (id, statut) => ipcRenderer.invoke('tasks:updateStatus', id, statut),
+    delete: (id) => ipcRenderer.invoke('tasks:delete', id),
   },
   milestones: {
     create: (data) => ipcRenderer.invoke('milestones:create', data),
@@ -47,10 +48,12 @@ contextBridge.exposeInMainWorld('api', {
   journal: {
     create: (data) => ipcRenderer.invoke('journal:create', data),
     list: () => ipcRenderer.invoke('journal:list'),
+    delete: (id) => ipcRenderer.invoke('journal:delete', id),
   },
   slides: {
     create: (data) => ipcRenderer.invoke('slides:create', data),
     list: () => ipcRenderer.invoke('slides:list'),
     reorder: (orderedIds) => ipcRenderer.invoke('slides:reorder', orderedIds),
+    delete: (id) => ipcRenderer.invoke('slides:delete', id),
   },
 })

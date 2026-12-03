@@ -1,6 +1,6 @@
 import { test, expect, beforeEach } from 'vitest'
 import { openDb } from '../../electron/db/db.js'
-import { createTask, listTasks, createMilestone, listMilestones } from '../../electron/ipc/tasksIpc.js'
+import { createTask, listTasks, deleteTask, createMilestone, listMilestones } from '../../electron/ipc/tasksIpc.js'
 
 let db
 beforeEach(() => {
@@ -21,6 +21,12 @@ test('listTasks({priorite}) filters by priority', () => {
   const haute = listTasks(db, { priorite: 'haute' })
   expect(haute).toHaveLength(1)
   expect(haute[0].titre).toBe('B')
+})
+
+test('deleteTask removes the task', () => {
+  const id = createTask(db, { titre: 'À supprimer', phase: 'Recherche', priorite: 'basse' })
+  deleteTask(db, id)
+  expect(listTasks(db).find((t) => t.id === id)).toBeUndefined()
 })
 
 test('listMilestones(yearMonth) returns only that month milestones', () => {

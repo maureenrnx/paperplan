@@ -1,5 +1,5 @@
 appId: com.dnalytics.mastertracker
-productName: Master Tracker
+productName: PaperPlan
 directories:
   output: release
 files:

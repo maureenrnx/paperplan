@@ -5,7 +5,7 @@ export const translations = {
   'nav.journal': { fr: 'Journal de bord', en: 'Logbook' },
   'nav.presentation': { fr: 'Préparation Soutenance', en: 'Defense Prep' },
 
-  'header.appName': { fr: 'Master Tracker', en: 'Master Tracker' },
+  'header.appName': { fr: 'PaperPlan', en: 'PaperPlan' },
   'header.ficheLabel': { fr: 'Fiche de lecture', en: 'Reading summary' },
   'header.soutenanceLabel': { fr: 'Rendu & Soutenance', en: 'Submission & Defense' },
   'header.overleaf': { fr: 'Overleaf', en: 'Overleaf' },

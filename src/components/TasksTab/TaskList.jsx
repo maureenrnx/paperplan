@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { useSettingsStore } from '../../store/useSettingsStore.js'
+import DeleteButton from '../DeleteButton.jsx'
 
 const PHASES = ['fiche_lecture', 'recherche', 'redaction', 'presentation_orale']
 const PRIORITES = ['basse', 'moyenne', 'haute']
 
-export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onToggleDone, onCreate, highlightedTaskId }) {
+export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onToggleDone, onCreate, onDelete, highlightedTaskId }) {
   const itemRefs = useRef({})
   const t = useSettingsStore((s) => s.t)
 
@@ -57,12 +58,15 @@ export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onTo
                   {task.date_echeance && ` · ${t('tasks.deadlineLabel')} ${task.date_echeance}`}
                 </div>
               </div>
-              <button
-                className="text-sm px-3 py-1 rounded-full bg-emerald-100 text-emerald-700"
-                onClick={() => onToggleDone(task)}
-              >
-                {task.statut === 'fait' ? t('tasks.reopen') : t('tasks.done')}
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  className="text-sm px-3 py-1 rounded-full bg-emerald-100 text-emerald-700"
+                  onClick={() => onToggleDone(task)}
+                >
+                  {task.statut === 'fait' ? t('tasks.reopen') : t('tasks.done')}
+                </button>
+                <DeleteButton onConfirm={() => onDelete(task.id)} />
+              </div>
             </li>
           ))}
       </ul>

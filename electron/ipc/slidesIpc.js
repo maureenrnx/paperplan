@@ -19,10 +19,15 @@ function reorderSlides(db, orderedIds) {
   tx(orderedIds)
 }
 
+function deleteSlide(db, id) {
+  db.prepare('DELETE FROM presentation_slides WHERE id = ?').run(id)
+}
+
 function registerSlidesIpc(ipcMain, db) {
   ipcMain.handle('slides:create', (_event, data) => createSlide(db, data))
   ipcMain.handle('slides:list', () => listSlides(db))
   ipcMain.handle('slides:reorder', (_event, orderedIds) => reorderSlides(db, orderedIds))
+  ipcMain.handle('slides:delete', (_event, id) => deleteSlide(db, id))
 }
 
-module.exports = { createSlide, listSlides, reorderSlides, registerSlidesIpc }
+module.exports = { createSlide, listSlides, reorderSlides, deleteSlide, registerSlidesIpc }

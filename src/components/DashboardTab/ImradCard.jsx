@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSettingsStore } from '../../store/useSettingsStore.js'
+import DeleteButton from '../DeleteButton.jsx'
 
 const STATUTS = ['a_commencer', 'brouillon', 'en_cours', 'relecture_promoteur', 'valide']
 
@@ -20,7 +21,6 @@ export default function ImradCard({ section, onStatusChange, onWordCountChange, 
   const t = useSettingsStore((s) => s.t)
   const [editingName, setEditingName] = useState(false)
   const [nameDraft, setNameDraft] = useState(section.nom)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   const pct = section.mots_objectif > 0
     ? Math.min(100, Math.round((section.mots_actuels / section.mots_objectif) * 100))
@@ -102,24 +102,7 @@ export default function ImradCard({ section, onStatusChange, onWordCountChange, 
       </div>
 
       <div className="flex justify-end">
-        {confirmingDelete ? (
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-500">{t('imrad.confirmDelete')}</span>
-            <button className="px-2 py-1 rounded bg-red-600 text-white" onClick={() => onDelete(section.id)}>
-              {t('imrad.confirm')}
-            </button>
-            <button className="px-2 py-1 rounded bg-slate-100" onClick={() => setConfirmingDelete(false)}>
-              {t('header.cancel')}
-            </button>
-          </div>
-        ) : (
-          <button
-            className="text-xs text-slate-400 hover:text-red-600"
-            onClick={() => setConfirmingDelete(true)}
-          >
-            {t('imrad.delete')}
-          </button>
-        )}
+        <DeleteButton onConfirm={() => onDelete(section.id)} />
       </div>
     </div>
   )

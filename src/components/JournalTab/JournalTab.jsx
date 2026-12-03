@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import JournalEntryForm from './JournalEntryForm.jsx'
 import CalendarWidget from '../CalendarWidget.jsx'
+import DeleteButton from '../DeleteButton.jsx'
 import { useSettingsStore } from '../../store/useSettingsStore.js'
 
 export default function JournalTab() {
@@ -41,6 +42,11 @@ export default function JournalTab() {
     setTaskTitre('')
   }
 
+  const handleDelete = async (id) => {
+    await window.api.journal.delete(id)
+    await refresh()
+  }
+
   return (
     <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div className="lg:col-span-2 flex flex-col gap-4">
@@ -49,14 +55,17 @@ export default function JournalTab() {
         <ul className="flex flex-col gap-3">
           {entries.map((entry) => (
             <li key={entry.id} className="bg-white rounded-xl shadow-sm p-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-indigo-600">{entry.date}</span>
-                <button
-                  className="text-sm px-3 py-1 rounded-full bg-violet-100 text-violet-700"
-                  onClick={() => startConvert(entry)}
-                >
-                  {t('journal.convertToTask')}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    className="text-sm px-3 py-1 rounded-full bg-violet-100 text-violet-700"
+                    onClick={() => startConvert(entry)}
+                  >
+                    {t('journal.convertToTask')}
+                  </button>
+                  <DeleteButton onConfirm={() => handleDelete(entry.id)} />
+                </div>
               </div>
               <p className="text-slate-700 whitespace-pre-wrap mt-2">{entry.contenu}</p>
 

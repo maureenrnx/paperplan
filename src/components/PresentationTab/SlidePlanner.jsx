@@ -1,6 +1,7 @@
 import { useSettingsStore } from '../../store/useSettingsStore.js'
+import DeleteButton from '../DeleteButton.jsx'
 
-export default function SlidePlanner({ slides, onCreate, onMove }) {
+export default function SlidePlanner({ slides, onCreate, onMove, onDelete }) {
   const t = useSettingsStore((s) => s.t)
 
   const handleSubmit = (e) => {
@@ -64,6 +65,7 @@ export default function SlidePlanner({ slides, onCreate, onMove }) {
               >
                 ↓
               </button>
+              <DeleteButton onConfirm={() => onDelete(slide.id)} />
             </div>
           </li>
         ))}

@@ -3,6 +3,11 @@ const path = require('path')
 const { openDb } = require('./db/db.js')
 const { registerAllIpc } = require('./ipcRegister.js')
 
+// Keep the on-disk storage folder name stable even if the app's display name
+// (productName) changes later — decoupling the brand from the data location
+// avoids silently pointing at a fresh, empty userData dir after a rename.
+app.setPath('userData', path.join(app.getPath('appData'), 'master-tracker'))
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280,

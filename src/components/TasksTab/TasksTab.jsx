@@ -31,6 +31,11 @@ export default function TasksTab() {
     await refreshTasks()
   }
 
+  const handleDelete = async (id) => {
+    await window.api.tasks.delete(id)
+    await refreshTasks()
+  }
+
   const handleTaskClick = (taskId) => {
     // Clear any phase filter so the clicked task is guaranteed to be visible in the list.
     setPhaseFilter(null)
@@ -46,6 +51,7 @@ export default function TasksTab() {
           onPhaseFilterChange={setPhaseFilter}
           onToggleDone={handleToggleDone}
           onCreate={handleCreate}
+          onDelete={handleDelete}
           highlightedTaskId={highlightedTaskId}
         />
       </div>

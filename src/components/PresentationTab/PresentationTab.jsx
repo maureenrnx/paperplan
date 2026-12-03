@@ -28,9 +28,14 @@ export default function PresentationTab() {
     await refresh()
   }
 
+  const handleDelete = async (id) => {
+    await window.api.slides.delete(id)
+    await refresh()
+  }
+
   return (
     <div className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <SlidePlanner slides={slides} onCreate={handleCreate} onMove={handleMove} />
+      <SlidePlanner slides={slides} onCreate={handleCreate} onMove={handleMove} onDelete={handleDelete} />
       <RehearsalTimer slides={slides} />
     </div>
   )

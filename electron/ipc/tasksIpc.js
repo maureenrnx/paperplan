@@ -36,6 +36,10 @@ function updateTaskStatus(db, id, statut) {
   db.prepare('UPDATE tasks SET statut = ? WHERE id = ?').run(statut, id)
 }
 
+function deleteTask(db, id) {
+  db.prepare('DELETE FROM tasks WHERE id = ?').run(id)
+}
+
 function createMilestone(db, data) {
   const result = db
     .prepare('INSERT INTO calendar_milestones (titre, date, type) VALUES (?, ?, ?)')
@@ -53,6 +57,7 @@ function registerTasksIpc(ipcMain, db) {
   ipcMain.handle('tasks:create', (_event, data) => createTask(db, data))
   ipcMain.handle('tasks:list', (_event, filters) => listTasks(db, filters))
   ipcMain.handle('tasks:updateStatus', (_event, id, statut) => updateTaskStatus(db, id, statut))
+  ipcMain.handle('tasks:delete', (_event, id) => deleteTask(db, id))
   ipcMain.handle('milestones:create', (_event, data) => createMilestone(db, data))
   ipcMain.handle('milestones:list', (_event, yearMonth) => listMilestones(db, yearMonth))
 }
@@ -61,6 +66,7 @@ module.exports = {
   createTask,
   listTasks,
   updateTaskStatus,
+  deleteTask,
   createMilestone,
   listMilestones,
   registerTasksIpc,
