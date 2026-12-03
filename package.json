@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "Suivi de redaction d'article scientifique de Master (IMRaD, bibliotheque, taches, journal, soutenance)",
+  "homepage": "https://example.com/master-tracker",
+  "author": {
+    "name": "Maureen Renaux",
+    "email": "maureen.renaux@dnalytics.com"
+  },
   "main": "electron/main.js",
   "type": "commonjs",
   "scripts": {
