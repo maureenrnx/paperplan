@@ -5,6 +5,7 @@ const { registerSectionsIpc } = require('./ipc/sectionsIpc.js')
 const { registerPomodoroIpc } = require('./ipc/pomodoroIpc.js')
 const { registerSourcesIpc, listSources } = require('./ipc/sourcesIpc.js')
 const { registerTasksIpc } = require('./ipc/tasksIpc.js')
+const { registerJournalIpc } = require('./ipc/journalIpc.js')
 
 function registerAllIpc(ipcMain, db, uploadsDir) {
   registerSettingsIpc(ipcMain, db)
@@ -12,6 +13,7 @@ function registerAllIpc(ipcMain, db, uploadsDir) {
   registerPomodoroIpc(ipcMain, db)
   registerSourcesIpc(ipcMain, db, uploadsDir)
   registerTasksIpc(ipcMain, db)
+  registerJournalIpc(ipcMain, db)
 
   ipcMain.handle('shell:openExternal', (_event, url) => shell.openExternal(url))
 

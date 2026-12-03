@@ -38,4 +38,8 @@ contextBridge.exposeInMainWorld('api', {
     create: (data) => ipcRenderer.invoke('milestones:create', data),
     list: (yearMonth) => ipcRenderer.invoke('milestones:list', yearMonth),
   },
+  journal: {
+    create: (data) => ipcRenderer.invoke('journal:create', data),
+    list: () => ipcRenderer.invoke('journal:list'),
+  },
 })

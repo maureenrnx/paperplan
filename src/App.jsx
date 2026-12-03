@@ -2,11 +2,13 @@ import { useState } from 'react'
 import DashboardTab from './components/DashboardTab/DashboardTab.jsx'
 import LibraryTab from './components/LibraryTab/LibraryTab.jsx'
 import TasksTab from './components/TasksTab/TasksTab.jsx'
+import JournalTab from './components/JournalTab/JournalTab.jsx'
 
 const TABS = [
   { key: 'dashboard', label: 'Tableau de bord' },
   { key: 'library', label: 'Bibliothèque' },
   { key: 'tasks', label: 'Tâches & Calendrier' },
+  { key: 'journal', label: 'Journal de bord' },
 ]
 
 export default function App() {
@@ -34,6 +36,7 @@ export default function App() {
         {tab === 'dashboard' && <DashboardTab />}
         {tab === 'library' && <LibraryTab />}
         {tab === 'tasks' && <TasksTab />}
+        {tab === 'journal' && <JournalTab />}
       </div>
     </div>
   )
