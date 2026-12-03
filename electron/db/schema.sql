@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS sections_imrad (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nom TEXT NOT NULL,
   statut TEXT NOT NULL DEFAULT 'a_commencer',
+  document_type TEXT NOT NULL DEFAULT 'article',
   mots_actuels INTEGER NOT NULL DEFAULT 0,
   mots_objectif INTEGER NOT NULL DEFAULT 0,
   pages_objectif REAL NOT NULL DEFAULT 0,

@@ -10,9 +10,13 @@ contextBridge.exposeInMainWorld('api', {
   },
   sections: {
     list: () => ipcRenderer.invoke('sections:list'),
+    create: (data) => ipcRenderer.invoke('sections:create', data),
+    delete: (id) => ipcRenderer.invoke('sections:delete', id),
     updateStatus: (id, statut) => ipcRenderer.invoke('sections:updateStatus', id, statut),
     updateWordCount: (id, mots) => ipcRenderer.invoke('sections:updateWordCount', id, mots),
     updateTarget: (id, mots) => ipcRenderer.invoke('sections:updateTarget', id, mots),
+    updateName: (id, nom) => ipcRenderer.invoke('sections:updateName', id, nom),
+    updateDocumentType: (id, documentType) => ipcRenderer.invoke('sections:updateDocumentType', id, documentType),
   },
   pomodoro: {
     start: (categorie) => ipcRenderer.invoke('pomodoro:start', categorie),

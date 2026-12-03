@@ -77,6 +77,13 @@ export const translations = {
   'imrad.status.en_cours': { fr: 'En cours', en: 'In progress' },
   'imrad.status.relecture_promoteur': { fr: 'Relecture promoteur', en: "Advisor review" },
   'imrad.status.valide': { fr: 'Validé', en: 'Validated' },
+  'imrad.docType.fiche_lecture': { fr: 'Fiche de lecture', en: 'Reading summary' },
+  'imrad.docType.article': { fr: 'Article', en: 'Paper' },
+  'imrad.addSection': { fr: '+ Ajouter une section', en: '+ Add a section' },
+  'imrad.newSectionPlaceholder': { fr: 'Nom de la section', en: 'Section name' },
+  'imrad.delete': { fr: 'Supprimer', en: 'Delete' },
+  'imrad.confirmDelete': { fr: 'Supprimer cette section ?', en: 'Delete this section?' },
+  'imrad.confirm': { fr: 'Confirmer', en: 'Confirm' },
 
   'tasks.allPhases': { fr: 'Toutes les phases', en: 'All phases' },
   'tasks.phase.fiche_lecture': { fr: 'Fiche de lecture', en: 'Reading summary' },
