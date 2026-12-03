@@ -14,7 +14,7 @@ const STATUTS = [
   ['cite', 'Cité'],
 ]
 
-export default function SourceForm({ source, onSave }) {
+export default function SourceForm({ source, onSave, onCancel }) {
   const [draft, setDraft] = useState(source)
   const [tagsText, setTagsText] = useState((source.tags || []).join(', '))
 
@@ -159,9 +159,14 @@ export default function SourceForm({ source, onSave }) {
         />
       </label>
 
-      <button className="self-start px-4 py-2 rounded-lg bg-indigo-500 text-white" onClick={save}>
-        Enregistrer la fiche
-      </button>
+      <div className="flex gap-2">
+        <button className="px-4 py-2 rounded-lg bg-indigo-500 text-white" onClick={save}>
+          Enregistrer la fiche
+        </button>
+        <button type="button" className="px-4 py-2 rounded-lg bg-slate-100 text-slate-600" onClick={onCancel}>
+          Annuler
+        </button>
+      </div>
     </div>
   )
 }
