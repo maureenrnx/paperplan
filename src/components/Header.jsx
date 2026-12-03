@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import Countdown from './Countdown.jsx'
-
-const DEFAULT_FICHE_DEADLINE = '2026-12-31'
-const DEFAULT_SOUTENANCE_DEADLINE = '2027-06-30'
+import { DEFAULT_FICHE_DEADLINE, DEFAULT_SOUTENANCE_DEADLINE } from '../lib/deadlines.js'
 
 export default function Header() {
   const [overleafUrl, setOverleafUrl] = useState(null)

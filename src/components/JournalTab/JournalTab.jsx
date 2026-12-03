@@ -85,7 +85,7 @@ export default function JournalTab() {
         </ul>
       </div>
       <div>
-        <CalendarWidget allowAddMilestone={false} />
+        <CalendarWidget />
       </div>
     </div>
   )

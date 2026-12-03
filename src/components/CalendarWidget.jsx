@@ -1,20 +1,25 @@
 import { useEffect, useState } from 'react'
 import CalendarView from './CalendarView.jsx'
+import { DEFAULT_FICHE_DEADLINE, DEFAULT_SOUTENANCE_DEADLINE } from '../lib/deadlines.js'
 
 function currentYearMonth() {
   const now = new Date()
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
-export default function CalendarWidget({ tasks: externalTasks, onTaskClick, allowAddMilestone = true }) {
+export default function CalendarWidget({ tasks: externalTasks, onTaskClick }) {
   const [yearMonth, setYearMonth] = useState(currentYearMonth())
-  const [milestones, setMilestones] = useState([])
+  const [deadlines, setDeadlines] = useState([])
   const [tasks, setTasks] = useState([])
   const [journalEntries, setJournalEntries] = useState([])
 
-  const refreshMilestones = async () => {
-    const list = await window.api.milestones.list(yearMonth)
-    setMilestones(list)
+  const refreshDeadlines = async () => {
+    const fiche = (await window.api.settings.get('fiche_deadline')) || DEFAULT_FICHE_DEADLINE
+    const soutenance = (await window.api.settings.get('soutenance_deadline')) || DEFAULT_SOUTENANCE_DEADLINE
+    setDeadlines([
+      { id: 'fiche_deadline', titre: 'Fiche de lecture', date: fiche },
+      { id: 'soutenance_deadline', titre: 'Rendu & Soutenance', date: soutenance },
+    ])
   }
 
   const refreshTasks = async () => {
@@ -29,29 +34,19 @@ export default function CalendarWidget({ tasks: externalTasks, onTaskClick, allo
   }
 
   useEffect(() => {
-    refreshMilestones()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [yearMonth])
-
-  useEffect(() => {
+    refreshDeadlines()
     refreshTasks()
     refreshJournal()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const handleAddMilestone = async (data) => {
-    await window.api.milestones.create(data)
-    await refreshMilestones()
-  }
-
   return (
     <CalendarView
-      milestones={milestones}
+      deadlines={deadlines}
       tasks={externalTasks || tasks}
       journalEntries={journalEntries}
       yearMonth={yearMonth}
       onMonthChange={setYearMonth}
-      onAddMilestone={allowAddMilestone ? handleAddMilestone : null}
       onTaskClick={onTaskClick}
     />
   )
