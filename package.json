@@ -6,11 +6,16 @@
   "main": "electron/main.js",
   "type": "commonjs",
   "scripts": {
+    "predev": "npm run rebuild:electron",
     "dev": "concurrently -k -n VITE,ELECTRON -c blue,green \"vite\" \"wait-on tcp:5173 && ELECTRON_START_URL=http://localhost:5173 electron .\"",
     "build": "vite build",
+    "prebuild:app": "npm run rebuild:electron",
     "build:app": "vite build && electron-builder",
+    "pretest": "npm run rebuild:node",
     "test": "vitest run",
-    "postinstall": "electron-rebuild -f -w better-sqlite3"
+    "rebuild:electron": "electron-rebuild -f -w better-sqlite3",
+    "rebuild:node": "npm rebuild better-sqlite3",
+    "postinstall": "npm run rebuild:electron"
   },
   "dependencies": {
     "better-sqlite3": "^11.3.0",

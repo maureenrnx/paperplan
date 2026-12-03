@@ -1,5 +1,7 @@
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
 const path = require('path')
+const { openDb } = require('./db/db.js')
+const { registerAllIpc } = require('./ipcRegister.js')
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -20,6 +22,8 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  const db = openDb(path.join(app.getPath('userData'), 'master_tracker.db'))
+  registerAllIpc(ipcMain, db)
   createWindow()
 
   app.on('activate', () => {
