@@ -42,4 +42,9 @@ contextBridge.exposeInMainWorld('api', {
     create: (data) => ipcRenderer.invoke('journal:create', data),
     list: () => ipcRenderer.invoke('journal:list'),
   },
+  slides: {
+    create: (data) => ipcRenderer.invoke('slides:create', data),
+    list: () => ipcRenderer.invoke('slides:list'),
+    reorder: (orderedIds) => ipcRenderer.invoke('slides:reorder', orderedIds),
+  },
 })

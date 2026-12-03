@@ -3,12 +3,14 @@ import DashboardTab from './components/DashboardTab/DashboardTab.jsx'
 import LibraryTab from './components/LibraryTab/LibraryTab.jsx'
 import TasksTab from './components/TasksTab/TasksTab.jsx'
 import JournalTab from './components/JournalTab/JournalTab.jsx'
+import PresentationTab from './components/PresentationTab/PresentationTab.jsx'
 
 const TABS = [
   { key: 'dashboard', label: 'Tableau de bord' },
   { key: 'library', label: 'Bibliothèque' },
   { key: 'tasks', label: 'Tâches & Calendrier' },
   { key: 'journal', label: 'Journal de bord' },
+  { key: 'presentation', label: 'Préparation Soutenance' },
 ]
 
 export default function App() {
@@ -37,6 +39,7 @@ export default function App() {
         {tab === 'library' && <LibraryTab />}
         {tab === 'tasks' && <TasksTab />}
         {tab === 'journal' && <JournalTab />}
+        {tab === 'presentation' && <PresentationTab />}
       </div>
     </div>
   )
