@@ -1,7 +1,17 @@
+import { useEffect, useRef } from 'react'
+
 const PHASES = ['Fiche de lecture', 'Recherche', 'Rédaction', 'Présentation orale']
 const PRIORITES = ['basse', 'moyenne', 'haute']
 
-export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onToggleDone, onCreate }) {
+export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onToggleDone, onCreate, highlightedTaskId }) {
+  const itemRefs = useRef({})
+
+  useEffect(() => {
+    if (highlightedTaskId != null) {
+      itemRefs.current[highlightedTaskId]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [highlightedTaskId])
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
@@ -29,7 +39,13 @@ export default function TaskList({ tasks, phaseFilter, onPhaseFilterChange, onTo
           .slice()
           .sort((a, b) => PRIORITES.indexOf(b.priorite) - PRIORITES.indexOf(a.priorite))
           .map((task) => (
-            <li key={task.id} className="bg-white rounded-lg shadow-sm p-3 flex items-center justify-between">
+            <li
+              key={task.id}
+              ref={(el) => (itemRefs.current[task.id] = el)}
+              className={`bg-white rounded-lg shadow-sm p-3 flex items-center justify-between transition-shadow ${
+                task.id === highlightedTaskId ? 'ring-2 ring-indigo-500' : ''
+              }`}
+            >
               <div>
                 <div className={`font-medium ${task.statut === 'fait' ? 'line-through text-slate-400' : 'text-slate-800'}`}>
                   {task.titre}

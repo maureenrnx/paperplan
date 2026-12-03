@@ -13,6 +13,7 @@ export default function TasksTab() {
   const [phaseFilter, setPhaseFilter] = useState(null)
   const [milestones, setMilestones] = useState([])
   const [yearMonth, setYearMonth] = useState(currentYearMonth())
+  const [highlightedTaskId, setHighlightedTaskId] = useState(null)
 
   const refreshTasks = async () => {
     const list = await window.api.tasks.list(phaseFilter ? { phase: phaseFilter } : undefined)
@@ -52,6 +53,12 @@ export default function TasksTab() {
     await refreshMilestones()
   }
 
+  const handleTaskClick = (taskId) => {
+    // Clear any phase filter so the clicked task is guaranteed to be visible in the list.
+    setPhaseFilter(null)
+    setHighlightedTaskId(taskId)
+  }
+
   return (
     <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div className="lg:col-span-2">
@@ -61,6 +68,7 @@ export default function TasksTab() {
           onPhaseFilterChange={setPhaseFilter}
           onToggleDone={handleToggleDone}
           onCreate={handleCreate}
+          highlightedTaskId={highlightedTaskId}
         />
       </div>
       <div>
@@ -70,6 +78,7 @@ export default function TasksTab() {
           yearMonth={yearMonth}
           onMonthChange={setYearMonth}
           onAddMilestone={handleAddMilestone}
+          onTaskClick={handleTaskClick}
         />
       </div>
     </div>

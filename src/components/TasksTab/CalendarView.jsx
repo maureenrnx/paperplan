@@ -17,7 +17,7 @@ function mondayFirstWeekday(date) {
   return (date.getDay() + 6) % 7
 }
 
-export default function CalendarView({ milestones, tasks, yearMonth, onMonthChange, onAddMilestone }) {
+export default function CalendarView({ milestones, tasks, yearMonth, onMonthChange, onAddMilestone, onTaskClick }) {
   const [selectedDay, setSelectedDay] = useState(null)
   const [newMilestoneTitre, setNewMilestoneTitre] = useState('')
 
@@ -122,10 +122,17 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
           {selectedTasks.length > 0 && (
             <ul className="mb-2 flex flex-col gap-1">
               {selectedTasks.map((t) => (
-                <li key={`task-${t.id}`} className="text-xs flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                  <span className={t.statut === 'fait' ? 'line-through text-slate-400' : 'text-slate-700'}>{t.titre}</span>
-                  <span className="text-slate-400">({t.phase})</span>
+                <li key={`task-${t.id}`}>
+                  <button
+                    type="button"
+                    className="text-xs flex items-center gap-2 hover:bg-indigo-50 rounded px-1 py-0.5 -mx-1 w-full text-left"
+                    onClick={() => onTaskClick && onTaskClick(t.id)}
+                    title="Voir cette tâche dans la liste"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                    <span className={t.statut === 'fait' ? 'line-through text-slate-400' : 'text-slate-700'}>{t.titre}</span>
+                    <span className="text-slate-400">({t.phase})</span>
+                  </button>
                 </li>
               ))}
             </ul>
