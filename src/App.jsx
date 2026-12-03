@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import DashboardTab from './components/DashboardTab/DashboardTab.jsx'
 import LibraryTab from './components/LibraryTab/LibraryTab.jsx'
+import TasksTab from './components/TasksTab/TasksTab.jsx'
 
 const TABS = [
   { key: 'dashboard', label: 'Tableau de bord' },
   { key: 'library', label: 'Bibliothèque' },
+  { key: 'tasks', label: 'Tâches & Calendrier' },
 ]
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
       <div className="flex-1">
         {tab === 'dashboard' && <DashboardTab />}
         {tab === 'library' && <LibraryTab />}
+        {tab === 'tasks' && <TasksTab />}
       </div>
     </div>
   )

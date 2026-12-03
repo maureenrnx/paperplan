@@ -29,4 +29,13 @@ contextBridge.exposeInMainWorld('api', {
     openPdf: () => ipcRenderer.invoke('dialog:openPdf'),
     saveBibtex: (content) => ipcRenderer.invoke('dialog:saveBibtex', content),
   },
+  tasks: {
+    create: (data) => ipcRenderer.invoke('tasks:create', data),
+    list: (filters) => ipcRenderer.invoke('tasks:list', filters),
+    updateStatus: (id, statut) => ipcRenderer.invoke('tasks:updateStatus', id, statut),
+  },
+  milestones: {
+    create: (data) => ipcRenderer.invoke('milestones:create', data),
+    list: (yearMonth) => ipcRenderer.invoke('milestones:list', yearMonth),
+  },
 })
