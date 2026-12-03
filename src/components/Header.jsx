@@ -29,6 +29,16 @@ export default function Header() {
     if (overleafUrl) window.api.shell.openExternal(overleafUrl)
   }
 
+  const saveFicheDeadline = async (date) => {
+    await window.api.settings.set('fiche_deadline', date)
+    setFicheDeadline(date)
+  }
+
+  const saveSoutenanceDeadline = async (date) => {
+    await window.api.settings.set('soutenance_deadline', date)
+    setSoutenanceDeadline(date)
+  }
+
   const openSettings = () => {
     setDraft({
       overleafUrl: overleafUrl || '',
@@ -52,8 +62,8 @@ export default function Header() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold text-indigo-600">Master Tracker</h1>
         <div className="flex items-center gap-4">
-          <Countdown label="Fiche de lecture" targetDateISO={ficheDeadline} />
-          <Countdown label="Rendu & Soutenance" targetDateISO={soutenanceDeadline} />
+          <Countdown label="Fiche de lecture" targetDateISO={ficheDeadline} onSave={saveFicheDeadline} />
+          <Countdown label="Rendu & Soutenance" targetDateISO={soutenanceDeadline} onSave={saveSoutenanceDeadline} />
           <button
             className="px-4 py-2 rounded-lg bg-violet-500 text-white text-sm disabled:opacity-40"
             onClick={openOverleaf}

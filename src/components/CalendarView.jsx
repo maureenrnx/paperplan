@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
 const TYPE_COLORS = {
-  deadline: 'bg-corail-500',
+  deadline: 'bg-red-600',
   jalon: 'bg-violet-500',
   tache: 'bg-indigo-500',
+  reunion: 'bg-amber-500',
 }
 
 const WEEKDAY_LABELS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
@@ -17,7 +18,15 @@ function mondayFirstWeekday(date) {
   return (date.getDay() + 6) % 7
 }
 
-export default function CalendarView({ milestones, tasks, yearMonth, onMonthChange, onAddMilestone, onTaskClick }) {
+export default function CalendarView({
+  milestones,
+  tasks,
+  journalEntries,
+  yearMonth,
+  onMonthChange,
+  onAddMilestone,
+  onTaskClick,
+}) {
   const [selectedDay, setSelectedDay] = useState(null)
   const [newMilestoneTitre, setNewMilestoneTitre] = useState('')
 
@@ -32,7 +41,7 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
   }
 
   const milestonesByDay = {}
-  for (const m of milestones) {
+  for (const m of milestones || []) {
     const day = Number(m.date.split('-')[2])
     milestonesByDay[day] = milestonesByDay[day] || []
     milestonesByDay[day].push(m)
@@ -45,6 +54,14 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
     if (tYear !== year || tMonth !== month) continue
     tasksByDay[tDay] = tasksByDay[tDay] || []
     tasksByDay[tDay].push(t)
+  }
+
+  const journalByDay = {}
+  for (const entry of journalEntries || []) {
+    const [eYear, eMonth, eDay] = entry.date.split('-').map(Number)
+    if (eYear !== year || eMonth !== month) continue
+    journalByDay[eDay] = journalByDay[eDay] || []
+    journalByDay[eDay].push(entry)
   }
 
   const handleDayClick = (day) => {
@@ -66,6 +83,7 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
 
   const selectedMilestones = selectedDay ? milestonesByDay[selectedDay] || [] : []
   const selectedTasks = selectedDay ? tasksByDay[selectedDay] || [] : []
+  const selectedJournalEntries = selectedDay ? journalByDay[selectedDay] || [] : []
 
   return (
     <div className="bg-white rounded-xl shadow-sm p-4">
@@ -78,6 +96,22 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
           ›
         </button>
       </div>
+
+      <div className="flex flex-wrap gap-3 text-[10px] text-slate-500 mb-2">
+        <span className="flex items-center gap-1">
+          <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.tache}`} /> Tâches
+        </span>
+        <span className="flex items-center gap-1">
+          <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.reunion}`} /> Réunions
+        </span>
+        <span className="flex items-center gap-1">
+          <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.jalon}`} /> Jalons
+        </span>
+        <span className="flex items-center gap-1">
+          <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.deadline}`} /> Échéances
+        </span>
+      </div>
+
       <div className="grid grid-cols-7 gap-1 text-[10px] text-slate-400 mb-1">
         {WEEKDAY_LABELS.map((label) => (
           <div key={label} className="text-center">
@@ -97,12 +131,19 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
             onClick={() => day && handleDayClick(day)}
           >
             <span>{day || ''}</span>
-            <div className="flex gap-0.5 mt-0.5">
+            <div className="flex gap-0.5 mt-0.5 flex-wrap justify-center max-w-full">
               {(milestonesByDay[day] || []).map((m) => (
-                <span key={`m${m.id}`} title={m.titre} className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS[m.type] || 'bg-emerald-500'}`} />
+                <span key={`m${m.id}`} title={m.titre} className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS[m.type] || TYPE_COLORS.jalon}`} />
               ))}
               {(tasksByDay[day] || []).map((t) => (
                 <span key={`t${t.id}`} title={t.titre} className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.tache}`} />
+              ))}
+              {(journalByDay[day] || []).map((entry) => (
+                <span
+                  key={`j${entry.id}`}
+                  title={(entry.contenu || '').slice(0, 60)}
+                  className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS.reunion}`}
+                />
               ))}
             </div>
           </button>
@@ -115,7 +156,7 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
             {year}-{String(month).padStart(2, '0')}-{String(selectedDay).padStart(2, '0')}
           </p>
 
-          {selectedTasks.length === 0 && selectedMilestones.length === 0 && (
+          {selectedTasks.length === 0 && selectedMilestones.length === 0 && selectedJournalEntries.length === 0 && (
             <p className="text-xs text-slate-400 mb-2">Rien de prévu ce jour-là.</p>
           )}
 
@@ -138,26 +179,39 @@ export default function CalendarView({ milestones, tasks, yearMonth, onMonthChan
             </ul>
           )}
 
-          {selectedMilestones.length > 0 && (
+          {selectedJournalEntries.length > 0 && (
             <ul className="mb-2 flex flex-col gap-1">
-              {selectedMilestones.map((m) => (
-                <li key={`milestone-${m.id}`} className="text-xs flex items-center gap-2">
-                  <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS[m.type] || 'bg-emerald-500'}`} />
-                  <span className="text-slate-700">{m.titre}</span>
+              {selectedJournalEntries.map((entry) => (
+                <li key={`journal-${entry.id}`} className="text-xs flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1" />
+                  <span className="text-slate-700">{(entry.contenu || '').slice(0, 100)}</span>
                 </li>
               ))}
             </ul>
           )}
 
-          <form className="flex gap-2" onSubmit={submitMilestone}>
-            <input
-              className="flex-1 rounded border border-slate-200 p-1 text-xs"
-              placeholder="Ajouter un jalon ce jour-là"
-              value={newMilestoneTitre}
-              onChange={(e) => setNewMilestoneTitre(e.target.value)}
-            />
-            <button className="px-2 py-1 rounded bg-violet-500 text-white text-xs">Ajouter</button>
-          </form>
+          {selectedMilestones.length > 0 && (
+            <ul className="mb-2 flex flex-col gap-1">
+              {selectedMilestones.map((m) => (
+                <li key={`milestone-${m.id}`} className="text-xs flex items-center gap-2">
+                  <span className={`w-1.5 h-1.5 rounded-full ${TYPE_COLORS[m.type] || TYPE_COLORS.jalon}`} />
+                  <span className={m.type === 'deadline' ? 'text-red-700 font-medium' : 'text-slate-700'}>{m.titre}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {onAddMilestone && (
+            <form className="flex gap-2" onSubmit={submitMilestone}>
+              <input
+                className="flex-1 rounded border border-slate-200 p-1 text-xs"
+                placeholder="Ajouter un jalon ce jour-là"
+                value={newMilestoneTitre}
+                onChange={(e) => setNewMilestoneTitre(e.target.value)}
+              />
+              <button className="px-2 py-1 rounded bg-violet-500 text-white text-xs">Ajouter</button>
+            </form>
+          )}
         </div>
       )}
     </div>

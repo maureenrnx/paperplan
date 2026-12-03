@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react'
 import TaskList from './TaskList.jsx'
-import CalendarView from './CalendarView.jsx'
-
-function currentYearMonth() {
-  const now = new Date()
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
+import CalendarWidget from '../CalendarWidget.jsx'
 
 export default function TasksTab() {
   const [tasks, setTasks] = useState([])
   const [allTasks, setAllTasks] = useState([])
   const [phaseFilter, setPhaseFilter] = useState(null)
-  const [milestones, setMilestones] = useState([])
-  const [yearMonth, setYearMonth] = useState(currentYearMonth())
   const [highlightedTaskId, setHighlightedTaskId] = useState(null)
 
   const refreshTasks = async () => {
@@ -23,20 +16,10 @@ export default function TasksTab() {
     setAllTasks(all)
   }
 
-  const refreshMilestones = async () => {
-    const list = await window.api.milestones.list(yearMonth)
-    setMilestones(list)
-  }
-
   useEffect(() => {
     refreshTasks()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phaseFilter])
-
-  useEffect(() => {
-    refreshMilestones()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [yearMonth])
 
   const handleCreate = async (data) => {
     await window.api.tasks.create(data)
@@ -46,11 +29,6 @@ export default function TasksTab() {
   const handleToggleDone = async (task) => {
     await window.api.tasks.updateStatus(task.id, task.statut === 'fait' ? 'a_faire' : 'fait')
     await refreshTasks()
-  }
-
-  const handleAddMilestone = async (data) => {
-    await window.api.milestones.create(data)
-    await refreshMilestones()
   }
 
   const handleTaskClick = (taskId) => {
@@ -72,14 +50,7 @@ export default function TasksTab() {
         />
       </div>
       <div>
-        <CalendarView
-          milestones={milestones}
-          tasks={allTasks}
-          yearMonth={yearMonth}
-          onMonthChange={setYearMonth}
-          onAddMilestone={handleAddMilestone}
-          onTaskClick={handleTaskClick}
-        />
+        <CalendarWidget tasks={allTasks} onTaskClick={handleTaskClick} />
       </div>
     </div>
   )
