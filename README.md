@@ -7,50 +7,81 @@ le promoteur, et préparation de la soutenance orale.
 
 ## Installer l'application (pour les collègues)
 
-Ce dépôt est privé — demandez à être ajouté·e comme collaborateur·rice
-(Settings → Collaborators) si vous n'y avez pas encore accès.
+Ce dépôt est public : pas besoin d'y être invité·e, un simple
+`git clone` (ou le téléchargement du `.zip` via le bouton vert « Code »
+sur GitHub) suffit.
 
 Il n'y a pas de build Windows/Mac toute prête à télécharger (voir
 « Pourquoi pas d'installeur tout fait » ci-dessous) : chacun génère son
-propre exécutable, sur son propre système, en 3 commandes.
+propre exécutable, sur son propre système.
 
-### 1. Installer Node.js (une seule fois)
-
-Téléchargez et installez la version **LTS** depuis
-[nodejs.org](https://nodejs.org/) (Windows, Mac ou Linux).
-
-### 2. Récupérer le projet
+Dans tous les cas, commencez par installer **Node.js** (version LTS)
+depuis [nodejs.org](https://nodejs.org/) si ce n'est pas déjà fait, puis
+récupérez le projet :
 
 ```bash
 git clone https://github.com/maureenrnx/paperplan.git
 cd paperplan
 ```
 
-(Ou téléchargez le `.zip` du dépôt via le bouton vert « Code » sur GitHub
-si vous ne voulez pas installer `git`.)
+### Sur Linux
 
-### 3. Builder l'application
+1. Dans le dossier du projet :
+   ```bash
+   npm install
+   npm run build:app
+   ```
+2. Va dans le dossier `release/` qui vient d'être créé : tu y trouveras
+   un fichier `PaperPlan-<version>.AppImage`.
+3. Déplace ce fichier sur ton Bureau (ou dans un dossier `Applications`),
+   puis rends-le exécutable : clic droit > Propriétés > Permissions >
+   « Autoriser l'exécution du fichier comme un programme » (ou
+   `chmod +x PaperPlan-*.AppImage` dans un terminal).
+4. Vérification : double-clique sur le fichier `.AppImage` ; l'application
+   s'ouvre directement, sans terminal ni navigateur.
 
-```bash
-npm install
-npm run build:app
-```
+### Sur Windows
 
-`npm install` télécharge aussi les binaires natifs nécessaires
-(`better-sqlite3`, `canvas`) précompilés pour votre système — ça prend
-quelques minutes mais ne nécessite normalement aucun compilateur à
-installer. Si jamais ça échoue en essayant de compiler depuis les
-sources (rare), il faut alors installer, sur Windows, les *Visual Studio
-Build Tools* (charge de travail « Développement Desktop en C++ ») et
-Python 3, puis relancer `npm install`.
+1. Dans le dossier du projet, clic droit dans le vide > « Ouvrir dans le
+   Terminal » (ou PowerShell), puis :
+   ```powershell
+   npm install
+   npm run build:app
+   ```
+2. Ouvre le dossier `release/` nouvellement créé : tu y trouveras un
+   fichier `PaperPlan Setup <version>.exe`.
+3. Double-clique dessus pour lancer l'installation classique. Windows
+   affichera probablement « Windows a protégé votre ordinateur » (l'app
+   n'est pas signée par un certificat payant) : clique sur
+   « Informations complémentaires » puis « Exécuter quand même ».
+4. Vérification : une icône apparaît automatiquement sur le Bureau et
+   dans le menu Démarrer. Tu peux ensuite supprimer le dossier du code
+   source si tu le souhaites.
 
-Le résultat (`.exe` sur Windows, `.dmg` sur Mac, `.AppImage`/`.deb` sur
-Linux) se trouve dans le dossier `release/` une fois la commande
-terminée. Il n'est pas signé par un certificat payant : Windows peut
-afficher « Windows a protégé votre ordinateur » (cliquer sur
-« Informations complémentaires » puis « Exécuter quand même »), et macOS
-peut dire que l'app vient d'un « développeur non identifié » (clic droit
-sur l'app → Ouvrir, une seule fois).
+### Sur macOS
+
+1. Ouvre le Terminal, glisse le dossier du projet dans la fenêtre (ou
+   utilise `cd`) pour t'y placer, puis :
+   ```bash
+   npm install
+   npm run build:app
+   ```
+   (Si macOS demande d'installer les « Outils de développement en ligne
+   de commande » / Xcode Command Line Tools, accepte et relance la
+   commande une fois l'installation terminée.)
+2. Va dans le dossier `release/` et double-clique sur le fichier
+   `PaperPlan-<version>.dmg`.
+3. Dans la fenêtre qui s'ouvre, glisse l'icône de l'application vers le
+   dossier Applications.
+4. Premier lancement (sécurité Apple) : dans le dossier Applications,
+   clic droit (ou Ctrl + clic) sur l'application > Ouvrir, puis confirme
+   en cliquant sur « Ouvrir » dans la boîte de dialogue — l'app n'étant
+   pas signée par un certificat Apple payant, cette étape contourne
+   Gatekeeper et n'est nécessaire qu'une seule fois.
+5. Vérification : l'application s'ouvre ; tu peux ensuite glisser son
+   icône depuis Applications vers le Dock.
+
+---
 
 Vos données (base SQLite locale et PDFs importés) restent entièrement sur
 votre propre ordinateur ; rien n'est partagé entre collègues.
