@@ -1,7 +1,7 @@
 # PaperPlan
 
 Application de bureau (Electron) pour suivre la rédaction d'un article
-scientifique de Master : progression IMRaD, Pomodoro, bibliothèque de
+scientifique  : progression IMRaD, Pomodoro, bibliothèque de
 lecture avec export BibTeX, tâches/calendrier, journal des réunions avec
 le promoteur, et préparation de la soutenance orale.
 
@@ -9,11 +9,9 @@ le promoteur, et préparation de la soutenance orale.
 
 Ce dépôt est public : pas besoin d'y être invité·e, un simple
 `git clone` (ou le téléchargement du `.zip` via le bouton vert « Code »
-sur GitHub) suffit.
-
-Il n'y a pas de build Windows/Mac toute prête à télécharger (voir
-« Pourquoi pas d'installeur tout fait » ci-dessous) : chacun génère son
-propre exécutable, sur son propre système.
+sur GitHub) suffit. Il n'y a pas de build Windows/Mac toute prête à
+télécharger : chacun génère son propre exécutable, sur son propre
+système.
 
 Dans tous les cas, commencez par installer **Node.js** (version LTS)
 depuis [nodejs.org](https://nodejs.org/) si ce n'est pas déjà fait, puis
@@ -85,17 +83,6 @@ cd paperplan
 
 Vos données (base SQLite locale et PDFs importés) restent entièrement sur
 votre propre ordinateur ; rien n'est partagé entre collègues.
-
-### Pourquoi pas d'installeur tout fait
-
-Fabriquer un `.exe` Windows depuis Linux est possible (via `wine`), mais un
-`.dmg` Mac ne peut être construit que sur un vrai Mac — c'est une
-contrainte d'Apple, pas un choix technique de ce projet. Une alternative
-(GitHub Actions, qui build les 3 versions automatiquement dans le cloud à
-chaque nouvelle version) demande d'ajouter une carte bancaire au compte
-GitHub même pour rester dans le quota gratuit — ce qui a été écarté ici.
-Chacun construit donc sa propre version localement, nativement, sans ce
-problème de compilation croisée.
 
 ## Développement
 
