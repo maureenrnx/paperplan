@@ -27,3 +27,32 @@ test('running migrations twice does not throw (idempotent)', () => {
   runMigrations(db)
   expect(() => runMigrations(db)).not.toThrow()
 })
+
+test('rewrites legacy French task phase values to their slugs', () => {
+  const db = new Database(':memory:')
+  db.exec(`CREATE TABLE tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT NOT NULL,
+    phase TEXT,
+    priorite TEXT,
+    statut TEXT NOT NULL DEFAULT 'a_faire',
+    date_echeance TEXT,
+    source_note_id INTEGER
+  )`)
+  db.prepare("INSERT INTO tasks (titre, phase) VALUES ('A', 'Fiche de lecture')").run()
+  db.prepare("INSERT INTO tasks (titre, phase) VALUES ('B', 'Recherche')").run()
+  db.prepare("INSERT INTO tasks (titre, phase) VALUES ('C', 'Rédaction')").run()
+  db.prepare("INSERT INTO tasks (titre, phase) VALUES ('D', 'Présentation orale')").run()
+  db.prepare("INSERT INTO tasks (titre, phase) VALUES ('E', 'redaction')").run()
+
+  runMigrations(db)
+
+  const phases = db.prepare('SELECT titre, phase FROM tasks ORDER BY id').all()
+  expect(phases).toEqual([
+    { titre: 'A', phase: 'fiche_lecture' },
+    { titre: 'B', phase: 'recherche' },
+    { titre: 'C', phase: 'redaction' },
+    { titre: 'D', phase: 'presentation_orale' },
+    { titre: 'E', phase: 'redaction' },
+  ])
+})
