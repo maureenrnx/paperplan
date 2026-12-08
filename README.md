@@ -1,18 +1,11 @@
 # PaperPlan
 
 Application de bureau (Electron) pour suivre la rédaction d'un article
-scientifique de Master : progression IMRaD, Pomodoro, bibliothèque de
+scientifique  : progression IMRaD, Pomodoro, bibliothèque de
 lecture avec export BibTeX, tâches/calendrier, journal des réunions avec
 le promoteur, et préparation de la soutenance orale.
 
 ## Installer l'application (pour les collègues)
-
-Ce dépôt est privé — demandez à être ajouté·e comme collaborateur·rice
-(Settings → Collaborators) si vous n'y avez pas encore accès.
-
-Il n'y a pas de build Windows/Mac toute prête à télécharger (voir
-« Pourquoi pas d'installeur tout fait » ci-dessous) : chacun génère son
-propre exécutable, sur son propre système, en 3 commandes.
 
 ### 1. Installer Node.js (une seule fois)
 
@@ -54,17 +47,6 @@ sur l'app → Ouvrir, une seule fois).
 
 Vos données (base SQLite locale et PDFs importés) restent entièrement sur
 votre propre ordinateur ; rien n'est partagé entre collègues.
-
-### Pourquoi pas d'installeur tout fait
-
-Fabriquer un `.exe` Windows depuis Linux est possible (via `wine`), mais un
-`.dmg` Mac ne peut être construit que sur un vrai Mac — c'est une
-contrainte d'Apple, pas un choix technique de ce projet. Une alternative
-(GitHub Actions, qui build les 3 versions automatiquement dans le cloud à
-chaque nouvelle version) demande d'ajouter une carte bancaire au compte
-GitHub même pour rester dans le quota gratuit — ce qui a été écarté ici.
-Chacun construit donc sa propre version localement, nativement, sans ce
-problème de compilation croisée.
 
 ## Développement
 
