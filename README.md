@@ -9,9 +9,7 @@ le promoteur, et préparation de la soutenance orale.
 
 Ce dépôt est public : pas besoin d'y être invité·e, un simple
 `git clone` (ou le téléchargement du `.zip` via le bouton vert « Code »
-sur GitHub) suffit. Il n'y a pas de build Windows/Mac toute prête à
-télécharger : chacun génère son propre exécutable, sur son propre
-système.
+sur GitHub) suffit. 
 
 Dans tous les cas, commencez par installer **Node.js** (version LTS)
 depuis [nodejs.org](https://nodejs.org/) si ce n'est pas déjà fait, puis
